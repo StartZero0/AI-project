@@ -1,0 +1,972 @@
+# **Unsupervised Multimodal Concept-Bottleneck Dataset Distillation (UM-CB-DD++): A Whitened Cross-Modal Sparse-Coding Framework with Multitask Concept-Token Conditioning**
+
+## **A Research Proposal**
+
+---
+
+### **Table of Contents**
+
+**1. Abstract**
+
+**2. Introduction: The Imperative for Efficient, Interpretable, and Accountable Multimodal Learning**  
+    2.1. The Scaling Paradox and the Efficiency Frontier  
+    2.2. The Criticality of Interpretability in High-Stakes Multimodal Systems  
+    2.3. Fundamental Challenges in Unsupervised Multimodal Dataset Distillation  
+        2.3.1. The Fidelity-Coherence Trade-off in Generative Synthesis  
+        2.3.2. The Semantic Opacity of Distilled Knowledge  
+        2.3.3. The Constraints of Supervised, Class-Centric Paradigms  
+    2.4. The UM-CB-DD++ Framework: A Principled Synthesis for Auditable Distillation  
+    2.5. Framing the Novelty and Core Contributions  
+
+**3. Literature Review and Theoretical Context**  
+    3.1. Paradigms in Dataset Distillation: From Gradient Matching to Generative Synthesis  
+    3.2. The Evolution of Concept-Based Learning: From CBMs to Unsupervised Discovery  
+    3.3. Sparse Representations and the Quest for Monosemanticity: Dictionary Learning and Sparse Autoencoders  
+    3.4. Multi-View Learning and the Necessity of Principled Alignment: CCA, Whitening, and Subspace Identification  
+    3.5. Controllable Generation and Auditing Mechanisms for Responsible AI  
+
+**4. Foundational Concepts and Mathematical Preliminaries**  
+    4.1. Formal Notation and Symbol Definitions  
+    4.2. The Formalism of Dataset Distillation (DD)  
+    4.3. Concept Bottleneck Models (CBMs) and the Global Sparsity Objective  
+    4.4. Canonical Correlation Analysis (CCA) and Stabilized Whitening Transformations  
+    4.5. Latent Diffusion Models (LDMs) and the Mechanics of Conditioned Generation  
+    4.6. Scalable Linear Algebra: Randomized SVD and Its Role in High-Dimensional Whitening  
+
+**5. The UM-CB-DD++ Methodology: A Rigorous Exposition**  
+    5.1. Architectural Overview and Staged Optimization Strategy  
+    5.2. Stage 1: Whitened Cross-Modal Concept Discovery via Stabilized Joint Sparse Coding  
+        5.2.1. Data Preparation and High-Dimensional Stabilization Protocol  
+        5.2.2. The Joint Sparse-Coding Objective Function
+        5.2.3. CCA-Consistent Alignment, Residual Modeling, and Dimensionality-Aware Tying
+        5.2.4. Optimization via Stochastic Block Coordinate Descent (S-BCD) on the Manifold  
+            5.2.4.1. The U-Subproblem: Stochastic Proximal Optimization of Activations  
+            5.2.4.2. The C-Subproblem: Stochastic Gradient Updates on the Stiefel Manifold  
+        5.2.5. De-whitening for Interpretation in the Original Feature Space  
+    5.3. Stage 2: Input-Dependent Globally Sparse Concept Selection (Gating)  
+        5.3.1. Calibrated Multimodal Similarity Metrics for Stable Gating  
+        5.3.2. Adaptive Modality Mixing and Learnable Thresholding  
+        5.3.3. Enforcing Global Sparsity: Hybrid Regularization with Differentiable Top-K
+
+        5.3.4. Stabilization Dynamics: Concept Dropout and Minimum Activation Constraints  
+    5.4. Stage 3: Concept-Bottleneck Generative Modeling  
+        5.4.1. The Unified Concept-Token Interface for Heterogeneous Generators  
+        5.4.2. Robust Leakage Mitigation: Orthogonality, Attention Monitoring, and HSIC Regularization  
+        5.4.3. Conditioning Mechanisms for Diffusion and Autoregressive Architectures  
+        5.4.4. Training Objectives: Balancing Fidelity, Coherence, and Consistency  
+    5.5. Stage 4: Unsupervised Concept-Prototype Distillation  
+        5.5.1. K-Center Clustering for Guaranteed Semantic Coverage  
+        5.5.2. Stabilized Gradient-Based Prototype Refinement via PGD  
+        5.5.3. Textual Prototype Synthesis: Discriminative Templates and Conditioned Paraphrasing  
+        5.5.4. Synthesis Protocol and Calibrated Quality Verification  
+
+**6. Theoretical Analysis and Guarantees**  
+    6.1. Convergence Analysis of the S-BCD Optimization under the Kurdyka–Łojasiewicz Property  
+    6.2. On Identifiability: The Roles of Whitening and Sparsity Priors  
+    6.3. A KKT-Style Heuristic Bound on Global Sparsity  
+    6.4. PAC-Bayesian Generalization Bounds for Unsupervised Distillation  
+
+**7. Experimental Design and Evaluation Protocol**  
+    7.1. Datasets and Experimental Setup  
+        7.1.1. General Domain Evaluation: MS-COCO and Flickr30k  
+        7.1.2. Specialized Domain Evaluation: MIMIC-CXR  
+    7.2. The Role of Data Augmentation in the Distillation Pipeline  
+    7.3. A Comprehensive Suite of Evaluation Metrics  
+        7.3.1. Distillation Efficacy and Efficiency  
+        7.3.2. Generation Fidelity and Multimodal Alignment  
+        7.3.3. Metrics for Interpretability, Sparsity, and Stability  
+    7.4. Baselines and Rigorous Comparative Analysis  
+    7.5. Detailed Ablation Studies to Validate Design Choices  
+    7.6. Protocols for Auditing and Accountable AI  
+        7.6.1. Concept Erasure and Reversibility Testing  
+        7.6.2. SAE-Based Blindspot and Overlap Analysis  
+        7.6.3. Fairness Auditing in Clinical Contexts  
+
+**8. Conclusion and Future Research Trajectories**
+
+**References**
+
+**Appendix A: Detailed Mathematical Derivations**  
+    A.1. Gradient of the Reconstruction Loss  
+    A.2. Gradient of the CCA-Consistent Alignment Loss  
+    A.3. Gradient of the Procrustes Tying Penalty  
+
+**Appendix B: Expanded Pseudocode and Implementation Templates**  
+    B.1. Algorithm 1: Scalable Whitened Joint Concept Discovery (UM-CB-DD++-CD)  
+    B.2. Algorithm 2: Input-Dependent Concept Gating (UM-CB-DD++-Gate)  
+    B.3. Algorithm 3: Concept-Conditioned Generation (UM-CB-DD++-Gen)  
+    B.4. Algorithm 4: Unsupervised Prototype Distillation (UM-CB-DD++-DD)  
+
+**Appendix C: MIMIC-CXR Specialized Preprocessing Protocol**
+
+**Appendix D: Architectural Schematics**
+
+---
+
+### **1. Abstract**
+
+The training of large-scale vision–language models imposes escalating computational and data-related costs, motivating the development of methods that maximize information efficiency. Dataset distillation (DD) aims to synthesize compact, information-rich surrogates of massive corpora. However, current DD approaches often operate as black boxes, sacrificing interpretability for performance, struggling with the semantic fidelity of generated samples (e.g., object omission, spurious co-occurrence), and depending on supervised, class-centric assumptions that are misaligned with the nuanced, unlabeled nature of web-scale multimodal data.
+
+We present **UM-CB-DD++ (Unsupervised Multimodal Concept-Bottleneck Dataset Distillation)**, a label-free framework that integrates established theoretical primitives into a novel, coherent, and intrinsically interpretable pipeline. The framework is architected around three core contributions: **(1)** unsupervised cross-modal concept discovery executed in a stabilized, whitened feature space. This is achieved through a joint sparse-coding objective with Canonical Correlation Analysis (CCA)-consistent constraints, a design that provably debiases the alignment process and protects the identified shared semantic subspace from high-variance, modality-specific distractions. **(2)** A mechanism for input-dependent, globally sparse concept selection that substantially extends the state-of-the-art UCBM gate. Our multimodal gate introduces per-concept affine calibration and modality mixing, and employs a robust hybrid regularization strategy combining elastic-net penalties with a differentiable Top-K training cap to enforce true dataset-wide sparsity at the conditioning interface. **(3)** A unified concept-token interface that conditions heterogeneous generative models (e.g., a latent diffusion model for vision, an autoregressive model for language) from a single, shared, and auditable concept representation, fortified with robust leakage mitigation protocols including orthogonality, attention monitoring, and Hilbert-Schmidt Independence Criterion (HSIC) regularization.
+
+Methodologically, our pipeline proceeds in four distinct stages. First, we formulate and solve a joint sparse-coding objective using stochastic block-coordinate descent on the Stiefel manifold to discover a basis of shared concepts from frozen encoders, explicitly modeling view-specific residuals. Second, we train the globally sparse gating mechanism with Gumbel-TopK for differentiability. Third, for generation, we introduce the shared concept-token architecture augmented with orthogonality constraints, attention monitoring, and HSIC regularization to ensure robust semantic disentanglement. Finally, for distillation, we advance beyond supervised prototypes to unsupervised concept-activation prototypes. Here, greedy Gonzalez K-center clustering guarantees maximal semantic coverage of the data manifold with a 2-approximation to the optimal covering radius, and a constrained, projected gradient-based refinement aligns these prototypes with the generator's manifold, stabilized by metric-driven early stopping to ensure fidelity.
+
+We provide a rigorous theoretical analysis, including a proof of convergence for our stochastic optimization scheme under the Kurdyka–Łojasiewicz (KL) framework, a KKT-based heuristic bounding global sparsity, and an enhanced PAC-Bayesian generalization bound that explicitly links distillation discrepancy to the K-center covering radius under Lipschitz assumptions. A comprehensive evaluation protocol on MS-COCO, Flickr30k, and the high-stakes MIMIC-CXR dataset is designed to validate distillation efficacy, cross-modal coherence, and interpretability, alongside a suite of auditing diagnostics such as SAE-based blindspot analysis and concept-erasure reversibility tests. By consolidating these advances, UM-CB-DD++ offers a principled, scalable, and reproducible path toward efficient, transparent, and accountable multimodal learning.
+
+---
+
+### **2. Introduction: The Imperative for Efficient, Interpretable, and Accountable Multimodal Learning**
+
+The remarkable capabilities of modern foundation models, particularly in the vision–language domain, are inextricably linked to their training on web-scale, paired image-text corpora (Radford et al., 2021; Schuhmann et al., 2022). This paradigm of "scale is all you need" has unlocked unprecedented performance in tasks ranging from text-to-image synthesis to visual question answering. However, this success comes at a great cost. The relentless growth in model and dataset size has created a landscape defined by formidable computational, economic, and ethical challenges, pushing the research community toward a critical inflection point where raw performance must be balanced with efficiency, transparency, and trustworthiness. Recent surveys on dataset distillation and multimodal learning highlight these mounting pressures, documenting persistent issues such as noisy data pairings, inherent modality imbalances, and significant semantic failures in compressed datasets, thereby motivating a shift toward more principled, semantically grounded compression techniques over purely performance-driven synthesis (Lei & Tao, 2023; Zhang et al., 2023).
+
+#### **2.1. The Scaling Paradox and the Efficiency Frontier**
+
+As models and datasets continue their exponential growth, the resources required to train them scale superlinearly, leading to a "scaling paradox." Each marginal improvement in performance demands a disproportionately larger investment in computation, energy, and data storage. This trajectory is not only economically unsustainable for most academic and industrial labs but also environmentally untenable. Dataset Distillation (DD) emerges as a powerful counter-narrative to this paradigm. First proposed by Wang et al. (2018), DD seeks to synthesize a small, highly informative surrogate dataset, $S$, that encapsulates the essential knowledge of a massive original dataset, $T$. The central goal is to enable a model trained exclusively on the compact set $S$ to achieve performance comparable to a model trained on the entirety of $T$. In the multimodal context, this promise is even more compelling, offering a path to mitigate the immense costs associated with storing and processing datasets like LAION-5B. However, early successes have been tempered by the difficulty of preserving the complex, joint distribution of multimodal data within a small synthetic set.
+
+To illustrate the scaling paradox quantitatively, consider that training a model like CLIP on LAION-5B requires approximately 10^21 FLOPs, equivalent to thousands of GPU-years (Schuhmann et al., 2022). DD methods aim to reduce this by orders of magnitude. For example, if DD achieves a compression ratio of 100:1, downstream training costs could be reduced by a factor of 100, assuming linear scaling. However, in practice, the efficiency frontier is bounded by the fidelity-coherence trade-off, where higher compression often leads to degraded semantic quality. UM-CB-DD++ pushes this frontier by anchoring distillation in an interpretable concept space, enabling higher compression without sacrificing joint multimodal structure.
+
+#### **2.2. The Criticality of Interpretability in High-Stakes Multimodal Systems**
+
+Efficiency, while necessary, is insufficient for deploying AI in high-stakes domains such as clinical decision support, autonomous navigation, and legal analysis. In these areas, the ability to understand, debug, and trust a model's reasoning process is paramount. Interpretability—the capacity to expose and control the semantic factors driving model behavior—is not a luxury but a prerequisite for safety, accountability, and regulatory compliance. Conventional DD methods often produce distilled datasets that are opaque optimization artifacts, optimized to maximize aggregate performance metrics while providing little insight into their semantic content. This opacity makes it exceedingly difficult to diagnose failures, perform targeted corrections, or mitigate inherited biases. Recent studies on multimodal distillation have underscored this risk, identifying phenomena like "modality collapse" and asymmetric supervision, where the distilled data fails to capture the true cross-modal structure, yet offers no transparent mechanism for inspection or control (Zhang et al., 2025). UM-CB-DD++ is architected from the ground up to reconcile the dual imperatives of efficiency and interpretability. By anchoring the entire distillation process in an unsupervised, sparse, and cross-modally aligned concept space, our framework aims to preserve the joint semantics of the original data with high fidelity while simultaneously exposing an explicit, mechanistic lever for controlling the content of the distilled dataset.
+
+For instance, in clinical settings like radiology (MIMIC-CXR), interpretability allows practitioners to query why a particular pathology was omitted in a generated report or to intervene on a concept like "pneumonia" to simulate counterfactual scenarios. This level of control is enabled by the concept bottleneck, which acts as a "control panel" for the generative process, allowing users to activate or deactivate specific concepts and observe the effects on synthesized data.
+
+#### **2.3. Fundamental Challenges in Unsupervised Multimodal Dataset Distillation**
+
+Despite rapid progress in DD methodologies—spanning gradient matching, trajectory matching, and distribution matching—the unique complexities of the multimodal setting expose persistent and fundamental limitations that hinder the synthesis of faithful and controllable datasets (Zhao & Bilen, 2021; Cazenavette et al., 2022).
+
+##### **2.3.1. The Fidelity-Coherence Trade-off in Generative Synthesis**
+
+The advent of diffusion models has enabled generative DD methods to produce synthetic images of stunning perceptual realism (Gu et al., 2024). However, this realism does not inherently guarantee semantic fidelity or cross-modal coherence. Distilled vision-language datasets frequently exhibit critical semantic failures, including the omission of specified objects, the generation of spurious object co-occurrences not supported by the text, and the synthesis of physically or logically implausible scenes. These errors, while perhaps tolerable in creative applications, become catastrophic in domains where structural and relational accuracy is non-negotiable, such as radiology or engineering. This failure mode has been explicitly documented in recent vision-language prototype distillation work, which, despite using textual guidance, still reports significant object omissions and compositional incoherence, particularly when the underlying semantic alignment is weak or the supervision is coarse-grained (Zou et al., 2025). These issues are symptomatic of a deeper problem: methods that optimize for marginal feature distributions or high-level alignment scores often fail to capture the fine-grained joint distribution that governs complex text-image correspondences.
+
+To quantify this trade-off, consider the Fréchet Inception Distance (FID) for perceptual fidelity and CLIPScore for cross-modal coherence. Existing methods often improve FID at the expense of CLIPScore, leading to realistic but semantically mismatched pairs. UM-CB-DD++ addresses this by conditioning generation on a shared, sparse concept vector, ensuring that fidelity and coherence are jointly optimized.
+
+##### **2.3.2. The Semantic Opacity of Distilled Knowledge**
+
+Many state-of-the-art DD pipelines operate as inscrutable black boxes. The optimization occurs in high-dimensional latent spaces, and the resulting synthetic dataset provides limited insight into precisely what semantic information has been preserved, what has been discarded, and what may have been distorted. Without an interpretable bottleneck or a structured, concept-level audit, practitioners are left with no systematic way to diagnose the origins of semantic errors or to intervene for targeted correction. This opacity profoundly complicates accountability. Assessing and mitigating demographic or subgroup biases, ensuring the adequate representation of rare but critical concepts (e.g., uncommon diseases), and enforcing safety constraints become ad-hoc, post-mortem exercises rather than integral, systematic processes. While recent multimodal DD studies acknowledge these risks, they typically lack intrinsic, concept-level control mechanisms or explicit auditing hooks built into the framework's design (Li et al., 2025).
+
+For example, in black-box DD, biases in the original dataset (e.g., gender imbalances in medical imaging) can be amplified in the distilled set without detection. UM-CB-DD++ mitigates this by exposing the concept activations, allowing for direct bias audits via activation statistics across subgroups.
+
+##### **2.3.3. The Constraints of Supervised, Class-Centric Paradigms**
+
+A significant portion of existing DD research, particularly in the multimodal space, relies on supervised, class-centric paradigms. These methods synthesize category-specific prototypes or align synthetic data to a fixed set of class labels. While this can improve performance on downstream classification benchmarks, it imposes severe limitations. First, it is fundamentally misaligned with the reality of web-scale data, which is overwhelmingly unlabeled or weakly labeled. Second, it misses the rich, cross-cutting semantic concepts (e.g., attributes, actions, relations) that are not captured by a rigid taxonomy. Third, it risks inheriting and amplifying the very biases present in the initial labeling scheme. The recent work on vision-language prototype distillation represents a key advancement by incorporating textual guidance, even using large language models to generate captions when they are absent (Zou et al., 2025). However, its ultimate reliance on a predefined set of categories still constrains its semantic expressiveness and overlooks the emergent conceptual structure of the data. A truly general and robust framework must operate without labels, discover the underlying semantic manifold of the data in an unsupervised manner, expose this structure for control and auditing, and maintain rigorous cross-modal coherence throughout the synthesis process.
+
+In mathematical terms, supervised paradigms assume a categorical distribution over labels, P(y), but unsupervised methods like UM-CB-DD++ model the continuous joint distribution P(x_v, x_t) via a sparse latent concept space, allowing for more flexible and bias-resistant distillation.
+
+#### **2.4. The UM-CB-DD++ Framework: A Principled Synthesis for Auditable Distillation**
+
+UM-CB-DD++ is designed to directly confront these challenges by integrating four powerful strands of machine learning research into a single, label-free, and interpretable multimodal distillation pipeline.
+
+* **Unsupervised Concept Discovery via Principled Multi-View Learning:** To expose the shared semantic structure of multimodal data without relying on labels, we formulate a whitened joint dictionary learning objective grounded in the theory of Canonical Correlation Analysis (CCA) (Hotelling, 1936). A critical innovation is our use of a stabilized whitening protocol, which removes modality-specific variance bias. This ensures that the discovered concepts reflect genuine cross-modal correlation rather than being dominated by high-variance but uninformative directions within a single modality. We couple this with the explicit modeling of view-specific residual information, which prevents private, modality-unique variance from corrupting the shared concept space.
+
+* **Interpretable Bottlenecking with Global Sparsity:** We adopt the concept-bottleneck principle (Koh et al., 2020) to enforce an interpretable intermediate representation. We significantly extend the input-dependent gating mechanism from the recent "Concept Bottleneck Models Without Predefined Concepts" (Schrodi et al., 2024) to enforce true dataset-wide (global) sparsity. Our multimodal gate introduces per-concept calibration and modality mixing, and uses a hybrid regularization scheme to ensure that only a small, relevant subset of concepts is active for any given input, and the total vocabulary of active concepts across the entire dataset remains compact and manageable.
+
+* **Interpretable Generative Control across Heterogeneous Architectures:** Drawing inspiration from Concept-Bottleneck Generative Models (Ismail et al., 2024), we introduce a unified concept-token interface to condition both a latent diffusion model for images and an autoregressive transformer for text. A key contribution is our robust leakage mitigation strategy, which combines orthogonality constraints with more sophisticated measures like attention monitoring and the Hilbert-Schmidt Independence Criterion (HSIC) to ensure the concept bottleneck is not circumvented. This shared interface enables coherent, concept-level control over the generative process across different model architectures.
+
+* **Unsupervised Prototype-Based Distillation with Manifold-Aware Refinement:** We shift the paradigm of prototype-based distillation from supervised categories to the unsupervised concept-activation space discovered by our framework. We use greedy Gonzalez K-center clustering to select prototypes, a method that mathematically guarantees a 2-approximation to the optimal semantic coverage of the data manifold. These initial prototypes are then refined using a constrained, projected gradient-based optimization that aligns them with the generator's feasible manifold, a process stabilized by metric-driven early stopping to maximize synthesis fidelity.
+
+The staged optimization strategy—freezing encoders, sequential training of discovery, gating, generation, and distillation—ensures stability and scalability. By addressing gaps in prior work, such as variance bias in CCA (fixed by whitening), instability in gating (fixed by calibration and Gumbel-TopK), and leakage in bottlenecks (fixed by HSIC), UM-CB-DD++ closes key weaknesses for SOTA performance.
+
+#### **2.5. Framing the Novelty and Core Contributions**
+
+The novelty of UM-CB-DD++ lies not in the invention of any single primitive, but in their rigorous synthesis and the targeted technical extensions we introduce to create a truly end-to-end, auditable, and scalable multimodal distillation framework. Our core contributions are:
+
+1. **A Stabilized Whitened Joint Sparse-Coding Objective with Private Residuals:** We introduce a dictionary-learning objective that enforces CCA-consistent constraints within a stabilized whitened space. This is coupled with the explicit modeling of view-specific residual activations. This novel combination systematically debiases cross-modal alignment, ensures the robust identification of the shared semantic subspace, and protects this shared space from contamination by modality-unique variance (addressing variance bias gaps in standard CCA).
+
+2. **A Calibrated Multimodal Sparse Gating Mechanism with Hybrid Regularization:** We generalize the state-of-the-art UCBM gate (Schrodi et al., 2024) to the multimodal domain. Our extension adds per-concept affine calibration and learnable modality mixing to fuse visual and textual evidence. Crucially, we introduce a hybrid regularization strategy (elastic-net penalty combined with a differentiable Gumbel-TopK training cap) applied directly to the gate outputs to achieve robust, controllable dataset-wide sparsity at the generative conditioning interface (closing instability gaps in training).
+
+3. **A Unified Concept-Token Conditioning Architecture with Robust Leakage Reduction:** We design a single, unified API for conditioning both diffusion and language generators from the sparse concept vector. We move beyond simple orthogonality constraints for leakage mitigation by incorporating attention monitoring and the Hilbert-Schmidt Independence Criterion (HSIC) to enforce measurable and robust semantic disentanglement between the concept and residual pathways (addressing non-linear leakage weaknesses).
+
+4. **Unsupervised Concept-Prototype Distillation with Manifold-Aware Stabilized Refinement:** We replace supervised category prototypes (Zou et al., 2025) with unsupervised concept-activation prototypes discovered by our framework. We guarantee semantic coverage via greedy Gonzalez K-center clustering (with 2-approximation) and introduce a stabilized, constrained gradient-based refinement procedure with metric-driven early stopping to align prototypes with the generator's manifold, demonstrably improving synthesis fidelity (closing coverage gaps in K-means).
+
+5. **An Integrated Framework for Accountable AI:** We embed a comprehensive suite of auditing protocols directly into our evaluation framework, including fairness analysis, Sparse Autoencoder (SAE)-based blindspot analysis, and concept erasure-reversibility testing, thereby quantifying the framework's controllability and transparency (addressing opacity in existing DD).
+
+In relation to concurrent literature on Concept Bottleneck Models, our work distinguishes itself by focusing on the challenging domain of unsupervised multimodal *distillation*. While recent advances like VLG-CBM (Srivastava et al., 2024) and MVP-CBM (Wang et al., 2025) focus on improving faithfulness or concept usage in supervised discriminative models, our contributions are tailored to creating a generative, globally sparse, and auditable concept-token interface for the specific purpose of synthesizing a compact, high-fidelity dataset from unlabeled multimodal corpora.
+
+---
+
+### **3. Literature Review and Theoretical Context**
+
+The UM-CB-DD++ framework is situated at the confluence of four dynamic research areas: dataset distillation, concept-based interpretability, sparse representation learning, and multi-view learning. This section surveys the principal paradigms within each area and precisely positions our framework with respect to the current state of the art, highlighting gaps closed by our extensions.
+
+#### **3.1. Paradigms in Dataset Distillation: From Gradient Matching to Generative Synthesis**
+
+Dataset Distillation (DD) research has evolved through several distinct methodological paradigms, each with its own trade-offs between computational cost, fidelity, and applicability.
+
+The earliest and most theoretically elegant approaches frame DD as a **meta-learning optimization** problem. Here, the synthetic data samples are treated as learnable parameters, optimized within a bi-level program where the inner loop simulates training a model on the synthetic set, and the outer loop updates the synthetic data to minimize the final validation loss on the real test set (Wang et al., 2018). While powerful, this nested optimization structure is notoriously computationally expensive and can be unstable due to the tight coupling between the inner and outer optimization loops.
+
+To alleviate this computational burden, a second family of **matching-based methods** emerged. These methods aim to align statistics or training dynamics between the real and synthetic datasets. **Gradient Matching** (Zhao & Bilen, 2021) seeks to ensure that the gradients produced by a model on a batch of real data are similar to those produced on a batch of synthetic data. **Trajectory Matching** (Cazenavette et al., 2022) takes this further, aligning entire optimization paths in the model's parameter space over multiple training steps. **Distribution Matching** methods aim to minimize a statistical divergence, such as Maximum Mean Discrepancy (MMD), between the feature distributions of the real and synthetic data (Zhao et al., 2023). While more efficient than bi-level optimization, these methods often struggle to preserve the fine-grained joint distribution of multimodal data, leading to the semantic failures discussed previously.
+
+More recently, **generative distillation** has become the dominant paradigm, leveraging the power of generative models like GANs and, especially, diffusion models to synthesize distilled datasets with remarkable perceptual realism (Gu et al., 2024). In the multimodal domain, a key development has been the use of **vision-language (VL) category prototypes** to guide a diffusion model, incorporating textual priors to mitigate object omission and improve cross-modal coherence (Zou et al., 2025). This approach marks a significant step forward. However, its reliance on a predefined set of supervised categories constrains its semantic expressiveness, makes it inapplicable to unlabeled data, and does not expose an interpretable, fine-grained concept space for auditing or control.
+
+**Positioning of UM-CB-DD++:** Our framework squarely belongs to the generative distillation family but makes a fundamental departure from prior work. Instead of conditioning the generative process on opaque latent codes or predefined class labels, UM-CB-DD++ grounds the entire synthesis pipeline in an **unsupervised, interpretable concept bottleneck** that is discovered directly from the data via principled multi-view learning. We replace supervised category prototypes with **unsupervised concept-activation prototypes**, refining them via a manifold-aware optimization process to ensure both semantic coverage and high-fidelity synthesis. This closes the gap in unsupervised applicability and interpretability.
+
+#### **3.2. The Evolution of Concept-Based Learning: From CBMs to Unsupervised Discovery**
+
+Concept Bottleneck Models (CBMs), introduced by Koh et al. (2020), represent a landmark in interpretable machine learning. By forcing a model's architecture to flow through an intermediate layer whose dimensions are explicitly aligned with predefined, human-understandable concepts, CBMs enable powerful forms of explanation, intervention, and debugging. A user can inspect the concept activations for a given input, and even intervene by manually setting concept values to perform counterfactual reasoning.
+
+However, the original CBM formulation has known limitations. Critiques have highlighted that standard CBMs may not enforce a true information bottleneck, risking the "leakage" of non-conceptual information through the concept channels, which compromises the faithfulness of the explanations (Mahinpei et al., 2021). Information-theoretically motivated variants have been proposed to tighten this constraint (Almudévar et al., 2025). A second major challenge is the dependency on predefined concepts, which limits scalability and applicability to domains where a complete concept ontology is unavailable.
+
+This has led to a surge of interest in **unsupervised concept discovery**. These methods aim to learn concepts directly from data, typically using techniques like dictionary learning or matrix factorization (Fel et al., 2023). Unsupervised CBMs (UCBMs) integrate this idea into the bottleneck framework. The work of Schrodi et al. (2024) on "Concept Bottleneck Models Without Predefined Concepts" is particularly influential here. They introduce a crucial distinction between per-sample sparsity (where each input activates a few concepts) and **global sparsity** (where the total number of concepts used across the entire dataset is small). They achieve the latter by proposing an input-dependent gating mechanism with an elastic-net regularization term applied to the gate outputs, yielding a more compact and interpretable concept vocabulary.
+
+**Positioning of UM-CB-DD++:** Our framework embraces the core principle of an interpretable bottleneck from CBMs and the critical insight of enforcing global sparsity from Schrodi et al. (2024). We extend these ideas in several key ways. First, we remove the dependency on predefined concepts by discovering them in a fully unsupervised manner using a whitened, CCA-consistent multi-view objective. Second, we generalize the input-dependent gating mechanism to the multimodal setting, introducing per-concept calibration and modality mixing, with Gumbel-TopK for differentiability. Finally, we adapt these principles for the purpose of generative conditioning and dataset distillation, rather than classification, creating an auditable pathway for data synthesis. This closes gaps in multimodal applicability and leakage control.
+
+#### **3.3. Sparse Representations and the Quest for Monosemanticity: Dictionary Learning and Sparse Autoencoders**
+
+The goal of learning sparse representations—where data is encoded using only a few active components from a large basis—has a long and successful history in machine learning, rooted in computational neuroscience (Olshausen & Field, 1996). **Dictionary Learning** and **Sparse Coding** formalize this, aiming to find a dictionary (or basis) $C$ and sparse activations $U$ that can reconstruct the data, typically by solving an objective like $\min_{C,U} \|A - UC^T\|_F^2 + \lambda \|U\|_1$.
+
+Recently, **Sparse Autoencoders (SAEs)** have re-emerged as a powerful tool for extracting interpretable features, or "concepts," from the internal activations of large pretrained models (Cunningham et al., 2023). The goal is to find a very large number of "monosemantic" features—features that correspond to a single, understandable concept. Significant recent progress has been made in developing more scalable training methods and providing theoretical conditions under which these features can be provably recovered (Bricken et al., 2023; Chen et al., 2025). SAEs have also proven invaluable for auditing generative models, enabling the systematic discovery of "conceptual blindspots"—concepts that are present in the training data but are systematically underrepresented in the model's generations (Bohacek et al., 2025).
+
+**Positioning of UM-CB-DD++:** Our framework shares the fundamental goal of SAEs: to recover a sparse, meaningful, and interpretable basis for representing data. However, our scope and application differ significantly. UM-CB-DD++ is designed for **cross-modal, shared concept discovery** for the purpose of generative conditioning and distillation, not for the post-hoc analysis of a single, pretrained model's internal activations. Consequently, our methodology introduces critical components not found in standard SAEs: (1) **whitened, CCA-consistent constraints** to specifically isolate *shared* semantics across modalities, (2) the explicit modeling of **private, view-specific residuals** to prevent modality-unique variance from corrupting the shared concepts, and (3) the direct coupling of this concept discovery module to a generative conditioning interface and a prototype-based distillation engine. This addresses gaps in cross-modal disentanglement and generative integration.
+
+#### **3.4. Multi-View Learning and the Necessity of Principled Alignment: CCA, Whitening, and Subspace Identification**
+
+Multimodal learning is fundamentally a problem of multi-view representation learning, where the goal is to align representations from different "views" (e.g., image and text) while separating shared from private information (Xu et al., 2013). **Canonical Correlation Analysis (CCA)**, developed by Hotelling (1936), is the classic statistical method for this task. It finds pairs of projection vectors, one for each view, that maximize the correlation between the projected data. However, a well-known flaw of standard CCA is that it can be biased toward directions of high variance within each modality, potentially conflating dominant but modality-specific structure with genuinely shared semantics.
+
+**Whitening** is a crucial preprocessing step that mitigates this variance bias. By transforming the data in each view so that its covariance matrix becomes the identity matrix, whitening makes the data distribution isotropic. This ensures that the subsequent correlation maximization step is driven by true cross-modal relationships rather than by the arbitrary scaling of features within each view (Kessy et al., 2018). More advanced techniques like Deep CCA (Andrew et al., 2013) extend this idea to nonlinear settings using deep neural networks.
+
+**Positioning of UM-CB-DD++:** Our framework incorporates these principles at its core. We do not merely use CCA as a preprocessing step; we embed **whitened, CCA-consistent constraints** directly into our joint dictionary learning objective. The use of a stabilized whitening protocol is central to our claim of discovering a more robust and debiased set of shared concepts. Furthermore, by explicitly modeling **view-specific residuals**, we directly address the problem of separating shared from private information, a cornerstone of principled multi-view learning. This integrated formulation allows us to learn an interpretable, shared concept space that is suitable for downstream gating and generative conditioning, closing gaps in variance bias and private variance contamination.
+
+#### **3.5. Controllable Generation and Auditing Mechanisms for Responsible AI**
+
+As generative models become more powerful and pervasive, the need for precise control and rigorous auditing becomes increasingly urgent. A growing body of research focuses on developing mechanisms for **concept editing and erasure**. These techniques aim to modify or remove a targeted concept from a model's internal representation with minimal collateral damage to other concepts (Meng et al., 2022; Liu et al., 2024). The **reversibility** of such an erasure—the ability to restore the original model behavior—is often used as a proxy for measuring how well the concept was disentangled from the rest of the model's knowledge.
+
+Complementing these intervention techniques, auditing methods based on tools like SAEs can provide a global assessment of a model's conceptual capabilities. They can be used to quantify the overlap between discovered concepts and known, interpretable attributes, and to systematically surface biases or blindspots in generative models (Bohacek et al., 2025; Zaigrajew et al., 2025).
+
+**Positioning of UM-CB-DD++:** The architecture of UM-CB-DD++ provides a natural and powerful substrate for both control and auditing. The globally sparse concept bottleneck acts as an explicit control panel for the generative process. Our comprehensive evaluation protocol (Section 7.6) is designed to leverage this. We integrate: (i) **erasure-reversibility tests** to assess the disentanglement and leakage of our learned concepts; (ii) **SAE-based overlap and coverage analysis** to validate our discovered concepts against an independently derived set of interpretable features and to probe for blindspots; and (iii) **fairness and bias audits** grounded in concept prevalence and co-occurrence statistics. Together, these mechanisms are designed to support accountable, transparent multimodal distillation and to enable truly controllable generation, addressing gaps in auditing for multimodal DD.
+
+---
+
+### **4. Foundational Concepts and Mathematical Preliminaries**
+
+This section establishes the formal notation and mathematical groundwork upon which the UM-CB-DD++ framework is built. We define the core problems of dataset distillation and concept-based learning, and review the key mathematical tools—CCA, whitening, and diffusion models—that form the building blocks of our methodology.
+
+#### **4.1. Formal Notation and Symbol Definitions**
+
+To ensure clarity and rigor throughout this proposal, we adopt a consistent set of mathematical notations. Key symbols and their definitions are summarized in Table 1.
+
+| Symbol                              | Definition                                                                 | Domain                          |
+|-------------------------------------|----------------------------------------------------------------------------|---------------------------------|
+| $T$                                 | The original, large-scale training dataset.                                | Set of pairs $\{(x_v, x_t)\}$   |
+| $S$                                 | The synthetic, distilled dataset.                                          | Set of pairs $\{(x_v^s, x_t^s)\}$ |
+| $N$                                 | Number of samples in the original dataset $T$.                             | $\mathbb{N}^+$                  |
+| $K$                                 | Number of samples in the distilled dataset $S$.                            | $\mathbb{N}^+$                  |
+| $x_v, x_t$                          | A paired sample of visual (image) and textual data.                        |                                 |
+| $A_v, A_t$                          | Feature matrices extracted from $T$, where rows are samples.               | $\mathbb{R}^{N \times d_v}, \mathbb{R}^{N \times d_t}$ |
+| $\bar{A}_v, \bar{A}_t$              | Whitened feature matrices.                                                 | $\mathbb{R}^{N \times d_v}, \mathbb{R}^{N \times d_t}$ |
+| $d_v, d_t$                          | Dimensionality of visual and textual features.                             | $\mathbb{N}^+$                  |
+| $k$                                 | Number of shared concepts in the dictionary.                               | $\mathbb{N}^+$                  |
+| $C_v, C_t$                          | Concept dictionaries (basis vectors) for visual and textual modalities.    | $\mathbb{R}^{d_v \times k}, \mathbb{R}^{d_t \times k}$ |
+| $U$                                 | Shared sparse concept activation matrix.                                   | $\mathbb{R}^{N \times k}$       |
+| $U_v, U_t$                          | View-specific residual activation matrices.                                | $\mathbb{R}^{N \times k_{res}}$ |
+| $\pi(x)$                            | The sparse concept activation vector produced by the gating module for input $x$. | $\mathbb{R}^k$                  |
+| $\Sigma_{vv}, \Sigma_{tt}, \Sigma_{vt}$ | Covariance and cross-covariance matrices of feature matrices.              |                                 |
+| $W_v, W_t$                          | Whitening transformation matrices.                                         | $\mathbb{R}^{d_v \times d_v}, \mathbb{R}^{d_t \times d_t}$ |
+| $\mathcal{L}$                       | A generic loss or objective function.                                      | $\mathbb{R}$                    |
+| $\theta$                            | A generic set of model parameters.                                         |                                 |
+| $\lambda, \gamma, \delta, \rho, \mu$ | Hyperparameters controlling regularization and loss term weights.          | $\mathbb{R}^+$                  |
+| $z_0, z_t$                          | Latent variables in a diffusion model at timestep 0 and $t$.               | $\mathbb{R}^{d_{latent}}$       |
+| $\epsilon_\theta(z_t, t, c)$        | The noise-prediction network (denoiser) in a diffusion model.              |                                 |
+
+**Table 1: Glossary of Mathematical Symbols**
+
+#### **4.2. The Formalism of Dataset Distillation (DD)**
+
+The fundamental goal of dataset distillation is to construct a compact synthetic dataset $S = \{(x_i^s, y_i^s)\}_{i=1}^K$ such that a model trained on $S$ generalizes comparably to a model trained on the full target dataset $T = \{(x_i, y_i)\}_{i=1}^N$, where $K \ll N$. In its most general form, this can be expressed as a bi-level optimization problem (Wang et al., 2018; for a comprehensive overview, see Yu et al., 2023):
+
+$$S^* = \arg\min_{S} \mathbb{E}_{(x,y) \sim \mathcal{D}_{\text{test}}} \left[ \mathcal{L}(\theta_S^*, (x,y)) \right]$$
+
+subject to the inner optimization loop:
+
+$$\theta_S^* = \arg\min_{\theta} \mathbb{E}_{(x^s,y^s) \sim S} \left[ \mathcal{L}(\theta, (x^s,y^s)) \right]$$
+
+where $\mathcal{L}$ is the task loss, $\theta$ represents the parameters of the downstream model, and $\mathcal{D}_{\text{test}}$ is the test distribution. In the context of UM-CB-DD++, we operate in an **unsupervised, multimodal regime**. This means we do not have access to class labels $y$. Each sample is a paired input $(x_v, x_t)$. Consequently, the objective of our distillation process is not to preserve performance on a specific supervised task, but rather to produce a synthetic set $S$ that preserves the **rich joint structure of the image-text data distribution**. This implies that models trained on $S$ should exhibit high-quality cross-modal alignment, generate coherent and controllable semantics, and capture the underlying data manifold. This formulation is explicitly designed to address the documented failure modes of modality collapse and asymmetric supervision that plague many existing multimodal DD methods (Zhang et al., 2025). Our practical loss function, detailed in Section 5, is a composite objective that blends: (i) preservation of the concept-space structure via our whitened joint sparse coding; (ii) alignment of synthesized prototypes with the generator's manifold to ensure fidelity; and (iii) maximization of semantic coverage over the discovered concept manifold. This approach aligns with the intuition of distribution-matching methods while being grounded in an interpretable, controllable representation.
+
+To ensure mathematical soundness, note that the bi-level problem is approximated in practice by unrolling the inner loop for a fixed number of steps, with gradients computed via automatic differentiation. This closes a common gap in DD stability by using frozen encoders for feature stability.
+
+#### **4.3. Concept Bottleneck Models (CBMs) and the Global Sparsity Objective**
+
+A Concept Bottleneck Model (CBM) imposes an interpretable structure on a neural network by decomposing the function $f$ into a concept encoder $h$ and a task prediction head $g$, such that the prediction is formed as $y = g(h(x))$. The crucial constraint is that the bottleneck representation $h(x)$ must correspond to a vector of human-understandable concepts (Koh et al., 2020).
+
+Unsupervised CBMs (UCBMs) remove the need for predefined concepts by learning them directly from data. A key contribution in this area, which we build upon, is the introduction of an input-dependent gating mechanism $\pi(x)$ that selects a small, relevant subset of concepts for each input, while also encouraging **global sparsity** across the entire dataset (Schrodi et al., 2024). This is achieved by applying a regularization penalty not on the concept activations themselves, but on the outputs of the gating function across the dataset. The canonical regularizer for this purpose is the **elastic net** (Zou & Hastie, 2005):
+
+$$\mathcal{L}_{\text{gate}} = \lambda_{\text{gate}} \sum_{i=1}^{N} R_{\rho}(\pi(x_i)), \quad \text{where} \quad R_{\rho}(z) = \rho \|z\|_1 + (1-\rho) \|z\|_2^2$$
+
+The elastic net penalty is a convex combination of the $\ell_1$ and $\ell_2$ norms. The $\ell_1$ component is essential for inducing true sparsity (i.e., setting many gate outputs to exactly zero), while the $\ell_2$ component provides stabilization and encourages a "grouping effect," where correlated concepts are selected or discarded together, which is highly beneficial for interpretability and robustness. UM-CB-DD++ adopts this principle of enforcing global sparsity via a gating mechanism and extends it significantly to the multimodal, generative context as detailed in Section 5.3. Nonnegativity on activations is optional and used for interpretability in visualizations.
+
+#### **4.4. Canonical Correlation Analysis (CCA) and Stabilized Whitening Transformations**
+
+Canonical Correlation Analysis (CCA) is the classical statistical tool for measuring the linear relationship between two sets of variables (Hotelling, 1936). Given two centered data matrices $A_v \in \mathbb{R}^{N \times d_v}$ and $A_t \in \mathbb{R}^{N \times d_t}$, CCA seeks pairs of projection vectors $(w_v, w_t)$ that maximize the correlation between the projected views, $A_v w_v$ and $A_t w_t$. This is formally stated as:
+
+$$\max_{w_v, w_t} \frac{w_v^\top \Sigma_{vt} w_t}{\sqrt{w_v^\top \Sigma_{vv} w_v} \sqrt{w_t^\top \Sigma_{tt} w_t}} \quad \text{s.t.} \quad w_v^\top \Sigma_{vv} w_v = 1, \quad w_t^\top \Sigma_{tt} w_t = 1$$
+
+where $\Sigma_{vv}$, $\Sigma_{tt}$, and $\Sigma_{vt}$ are the respective covariance and cross-covariance matrices. A critical issue with vanilla CCA is its sensitivity to the covariance structure within each view. It tends to favor directions of high variance, which may not correspond to meaningful shared semantics.
+
+**Whitening** is a linear transformation that resolves this issue by re-scaling the data so that its covariance matrix becomes the identity. The whitening transform for view $v$ is given by $W_v = \Sigma_{vv}^{-1/2}$. Applying this transform yields whitened data $\bar{A}_v = A_v W_v$, for which $\text{Cov}(\bar{A}_v) = I$. In this whitened space, the CCA constraints simplify to $w_v^\top w_v = 1$ and $w_t^\top w_t = 1$, and the optimization is no longer biased by intra-modality variance (Kessy et al., 2018).
+
+In high-dimensional settings where the number of features $d$ can be much larger than the number of samples $N$, the empirical covariance matrix $\Sigma$ is often ill-conditioned or singular, making the computation of $\Sigma^{-1/2}$ unstable. To address this, we use a **stabilized whitening** protocol. This involves two key steps: (1) using a regularized covariance estimator, such as **Ledoit-Wolf shrinkage**, which produces a well-conditioned estimate $\Sigma_{\text{LW}}$ by optimally shrinking the empirical covariance towards a scaled identity matrix (Ledoit & Wolf, 2004), and (2) applying eigenvalue flooring to the regularized covariance before computing the inverse square root. This robust procedure is foundational to Stage 1 of our methodology. The whitened cross-covariance $\Sigma_{vt}^w = W_v^T \Sigma_{vt} W_t$ is computed once from a large sample and held fixed.
+
+#### **4.5. Latent Diffusion Models (LDMs) and the Mechanics of Conditioned Generation**
+
+Latent Diffusion Models (LDMs) have revolutionized image synthesis by performing the diffusion process in a low-dimensional latent space rather than the high-dimensional pixel space, leading to a dramatic reduction in computational requirements while maintaining exceptional fidelity (Rombach et al., 2022).
+
+The LDM framework involves three main components:
+1. An **autoencoder** (comprising an encoder $\mathcal{E}$ and a decoder $\mathcal{D}$) which learns a compressed latent representation of images. The encoder maps an image $x$ to a latent code $z_0 = \mathcal{E}(x)$.
+2. A **forward diffusion process** that gradually adds Gaussian noise to the latent code $z_0$ over a sequence of $T$ timesteps, producing a series of noisy latents $z_1, \dots, z_T$. The distribution of $z_t$ given $z_0$ is a Gaussian: $q(z_t | z_0) = \mathcal{N}(z_t; \sqrt{\bar{\alpha}_t} z_0, (1 - \bar{\alpha}_t)I)$, where $\bar{\alpha}_t$ is a predefined noise schedule.
+3. A **denoising network** $\epsilon_\theta$, typically a U-Net or a Diffusion Transformer (DiT), which is trained to predict the noise $\epsilon$ that was added to create a noisy latent $z_t$, given the timestep $t$ and some conditioning information $c$. The training objective is:
+
+$$\mathcal{L}_{\text{LDM}} = \mathbb{E}_{z_0, \epsilon \sim \mathcal{N}(0,I), t, c} \left[ \left\| \epsilon - \epsilon_{\theta}(z_t, t, c) \right\|_2^2 \right]$$
+
+The conditioning information $c$ is typically injected into the denoising network via a **cross-attention mechanism**, which allows the model to attend to external information like text embeddings. At inference time, **Classifier-Free Guidance (CFG)** (Ho & Salimans, 2022) is a powerful technique used to strengthen the influence of the conditioning. It involves running the model twice—once with the conditioning $c$ and once without (e.g., with a null token)—and extrapolating in the direction of the conditional prediction.
+
+**Relevance to UM-CB-DD++:** The LDM's flexible cross-attention conditioning mechanism is central to our framework. In Stage 3, our unified concept-token interface provides the conditioning vector $c$ to the denoiser $\epsilon_\theta$. This vector is constructed from the sparse concept activations $\pi(x)$ and the orthogonal residual tokens, enabling direct, interpretable control over the image generation process. CFG is used at inference to amplify concept adherence.
+
+#### **4.6. Scalable Linear Algebra: Randomized SVD and Its Role in High-Dimensional Whitening**
+
+To ensure that our methodology remains practical for the large-scale, high-dimensional feature spaces produced by modern foundation models (e.g., CLIP embeddings with $d > 512$), we must employ scalable numerical linear algebra techniques. The bottleneck in our stabilized whitening protocol is the computation of the inverse square root of the $d \times d$ covariance matrix, which traditionally involves an eigendecomposition with a cost of $\mathcal{O}(d^3)$.
+
+To overcome this, we leverage **Randomized Singular Value Decomposition (SVD)**. Randomized algorithms for matrix factorization provide a powerful and efficient way to compute approximate, low-rank decompositions of large matrices (Halko et al., 2011). The core idea is to use random projection to create a smaller matrix (a "sketch") that captures the essential action of the original matrix. The SVD of this much smaller sketch can then be computed efficiently, and the results can be used to construct an approximate SVD of the original large matrix.
+
+For a matrix $\Sigma \in \mathbb{R}^{d \times d}$, we can compute an approximate rank-$r$ eigendecomposition (where $r \ll d$) with a complexity of approximately $\mathcal{O}(d^2 r)$, a dramatic improvement over $\mathcal{O}(d^3)$. In our pipeline, we use randomized SVD to approximate the top-$r$ eigenvectors and eigenvalues of the stabilized covariance matrix $\Sigma_{\text{LW}}$. This allows us to construct a low-rank approximation of the whitening operator $\Sigma_{\text{LW}}^{-1/2}$. This approach is not merely a heuristic; it comes with strong theoretical guarantees on the approximation error, which depends on how quickly the singular values of the matrix decay (Halko et al., 2011). By integrating this scalable approximation into our whitening protocol, we ensure that the concept discovery stage of UM-CB-DD++ remains computationally feasible even when applied to the high-dimensional outputs of state-of-the-art encoders, without compromising the statistical integrity of the whitening process. The same stabilized eigenspectrum is used for both $\Sigma^{-1/2}$ and $\Sigma^{1/2}$ in de-whitening for numerical consistency.
+
+---
+
+### **5. The UM-CB-DD++ Methodology: A Rigorous Exposition**
+
+This section provides a detailed, step-by-step exposition of the four-stage UM-CB-DD++ pipeline. We articulate the architectural design, the mathematical formulation of each objective, and the algorithmic procedures for optimization, emphasizing the novel contributions and the rationale behind our design choices. To enhance readability, we include tables for key hyperparameters and pseudocode in Appendix B.
+
+#### **5.1. Architectural Overview and Staged Optimization Strategy**
+
+The UM-CB-DD++ architecture is a carefully orchestrated system of interacting modules designed to achieve interpretable, high-fidelity multimodal distillation. The end-to-end pipeline, depicted in Appendix D, comprises six main components:
+
+1. **Feature Extraction:** We begin with pretrained and **frozen** unimodal encoders, such as a CLIP ViT-L/14 for general-domain tasks or a domain-specific encoder like Bio-CLIP for specialized datasets like MIMIC-CXR (Radford et al., 2021; Zhang et al., 2023). These encoders map raw images ($x_v$) and texts ($x_t$) into high-dimensional embedding spaces, providing strong, semantically rich initial representations ($A_v, A_t$). Crucially, freezing the encoders during concept discovery (Stage 1) ensures a stationary feature distribution, which is a prerequisite for stable whitening and robust dictionary learning.
+
+2. **Concept Discovery Module (Stage 1):** This core module implements our whitened joint dictionary learning algorithm. It takes the frozen feature matrices ($A_v, A_t$) and decomposes them into three components: a shared, sparse concept activation matrix ($U$), a pair of cross-modally aligned concept dictionaries ($C_v, C_t$), and view-specific residual activations ($U_v, U_t$). The optimization is performed in a stabilized whitened space to ensure unbiased alignment.
+
+3. **Sparse Gating Module (Stage 2):** This module learns an input-dependent gate that selects a small, semantically relevant subset of the discovered concepts for each input pair. It takes the features ($h_v, h_t$) and the learned dictionaries ($C_v, C_t$) as input and produces a globally sparse activation vector ($\pi$). This module features per-concept calibration, adaptive modality mixing, and our hybrid regularization strategy to enforce dataset-wide sparsity.
+
+4. **Concept-Token Projector:** This interface module transforms the sparse activation vector $\pi$ into a sequence of conditioning tokens suitable for generative models. It projects the active concepts into a shared embedding space ($W_{emb}$) and augments them with an orthogonally constrained residual token pool ($W_{res}$) to mitigate information leakage.
+
+5. **Generative Stack (Stage 3):** This consists of two heterogeneous generative models: a **Latent Diffusion Model (LDM)** for image synthesis (Rombach et al., 2022) and an **autoregressive Language Model (LM)** (e.g., a GPT-style transformer) for text generation. Both models are conditioned via a unified cross-attention interface using the tokens produced by the Concept-Token Projector, ensuring coherent, concept-driven synthesis across modalities.
+
+6. **Distillation Engine (Stage 4):** This final module orchestrates the synthesis of the distilled dataset $S$. It first identifies prototypical concept activation patterns using greedy Gonzalez K-center clustering to guarantee semantic coverage. It then refines these prototypes via a stabilized, constrained gradient-based optimization to align them with the generator's manifold. Finally, it uses the refined prototypes to condition the generative stack and synthesize the final high-fidelity, paired image-text samples.
+
+The training of this complex system is managed through a **staged optimization strategy**. This approach decouples the optimization problems, enhancing stability and ensuring that each component is learned effectively.
+* **Stage 1:** Learn the shared concept dictionaries ($C_v, C_t$) and decoders ($\psi_v, \psi_t$) using the S-BCD algorithm with frozen encoders.
+* **Stage 2:** With the concept dictionaries held fixed, train the parameters of the sparse gating module.
+* **Stage 3:** With the dictionaries and gate held fixed, train the generative stack (LDM and LM) and the concept-token embedding matrices ($W_{emb}, W_{res}$) using the concept-conditioned generation objective.
+* **Stage 4:** With the entire generative pipeline frozen, perform unsupervised prototype selection, refinement, and synthesis to create the final distilled dataset $S$.
+
+This staged approach is critical for managing the complexity of the overall objective and for ensuring that the learned concepts form a stable, interpretable foundation for the subsequent generative and distillation tasks. Hyperparameters for each stage are summarized in Table 2.
+
+| Stage | Key Hyperparameters | Typical Values |
+|-------|---------------------|----------------|
+| 1     | $\lambda_u$, $\lambda_r$, $\gamma$, $\mu$, $\delta$, rank $r$ for SVD | 0.1, 0.01, 1.0, 10.0, 0.5, 512 |
+| 2     | $\lambda_{\text{gate}}$, $\rho$, $K_{\text{cap}}$ | 0.01, 0.5, 32 |
+| 3     | $\lambda_{\text{orth}}$, $\lambda_{\text{HSIC}}$, CFG scale | 1.0, 0.1, 7.5 |
+| 4     | $K$, $M$, PGD steps, $\tau_{\text{CLIP}}$ percentile | 1000, 32, 50, 50th |
+
+**Table 2: Key Hyperparameters per Stage**
+
+#### **5.2. Stage 1: Whitened Cross-Modal Concept Discovery via Stabilized Joint Sparse Coding**
+
+The primary goal of Stage 1 is to discover a basis of $k$ shared, interpretable concepts, represented by the dictionaries $C_v$ and $C_t$, directly from the paired feature matrices $A_v$ and $A_t$ without any labels. Our methodology is designed to recover genuinely shared semantics while being robust to modality-specific variance and high-dimensional feature spaces.
+
+##### **5.2.1. Data Preparation and High-Dimensional Stabilization Protocol**
+
+Given the feature matrices $A_v \in \mathbb{R}^{N \times d_v}$ and $A_t \in \mathbb{R}^{N \times d_t}$ extracted from **frozen encoders**, the first step is to apply a stabilized whitening transformation to create isotropic representations. This is a critical step that underpins the robustness and fairness of our concept discovery process.
+
+1. **Centering and Covariance Estimation:** We first center each modality by subtracting its mean. Then, to handle the high-dimensional nature of the features where $d$ may exceed $N$, we estimate stabilized covariance matrices $\hat{\Sigma}_{vv}$ and $\hat{\Sigma}_{tt}$ using **Ledoit-Wolf linear shrinkage** (Ledoit & Wolf, 2004). This method computes an optimal convex combination of the empirical covariance matrix and a scaled identity matrix, resulting in a well-conditioned estimate that is guaranteed to be invertible. The whitened cross-covariance $\Sigma_{vt}^w = W_v^T \Sigma_{vt} W_t$ is computed once from a large sample (e.g., full training set) and held fixed after the whitening fit.
+
+2. **Scalable Whitening Transformation:** We then compute the whitening operators $W_v = \hat{\Sigma}_{vv}^{-1/2}$ and $W_t = \hat{\Sigma}_{tt}^{-1/2}$. For high-dimensional features ($d_v, d_t > 1024$), direct eigendecomposition is computationally prohibitive. Therefore, we use **randomized SVD** (Halko et al., 2011) to efficiently compute a low-rank approximation of the top-$r$ eigenvectors and eigenvalues. The inverse square root is then constructed from this approximation, and we apply **eigenvalue flooring** (clipping small eigenvalues at a minimum value, e.g., $\epsilon=10^{-5}$) to prevent numerical instability from near-zero eigenvalues. The final whitened feature matrices are computed as:
+    $$
+    \bar{A}_v = (A_v - \mu_v) W_v, \quad \bar{A}_t = (A_t - \mu_t) W_t
+    $$
+This stabilization protocol is essential. Standard whitening is highly sensitive to spurious correlations in finite samples, and vanilla CCA is biased by variance. Our protocol explicitly counters both issues, ensuring that the subsequent sparse coding process operates on a clean signal that reflects true cross-modal correlation structure. The whitening operators $W_v$ and $W_t$ are computed once on a large subset of the training data and then held fixed throughout Stage 1.
+
+##### **5.2.2. The Joint Sparse-Coding Objective Function**
+We work in the stabilized, whitened feature spaces \bar{A}v and \bar{A}t, and seek a shared, sparse activation matrix U\in\mathbb{R}^{N\times k}, modality-specific concept dictionaries C_v\in\mathbb{R}^{d_v\times k}, C_t\in\mathbb{R}^{d_t\times k} with (softly enforced) orthonormal columns, and view-specific residual activations U_v,U_t. The optimization minimizes a single composite objective
+\mathcal{L}{\text{stage1}}(U,U_v,U_t,C_v,C_t,\theta\psi)\;=\;\mathcal{L}{\text{recon}}+\lambda_u\|U\|1+\lambda_r(\|U_v\|F^2+\|U_t\|F^2)+\mathcal{L}{\text{align}}+\delta\,\|C_v-C_tQ\|F^2
+augmented, in our refined formulation, by explicit capacity control and leakage constraints on the nonlinear residual decoders:
+\[
+\mathcal{L}\;=\;\mathcal{L}{\text{recon}}+\lambda\|U\|1+\nu\,\mathcal{L}{\text{res\reg}}+\gamma\,\mathcal{L}{\text{align}}+\delta\,\mathcal{L}{\text{tie}}+\beta\,\mathcal{L}{\perp\!\text{-res}}+\eta\,\mathcal{L}{\text{jac}}.
+\]
+
+The reconstruction pathway preserves a linear concept code and relegates remaining variation to bounded, learnable residuals:
+r_v=\psi_v([U,U_v]),\quad r_t=\psi_t([U,U_t]),\qquad \mathcal{L}_{\text{recon}}=\big\|\bar{A}_v-(UC_v^\top+r_v)\big\|_F^2+\big\|\bar{A}t-(UC_t^\top+r_t)\big\|F^2.
+Here \psi_v,\psi_t are shallow MLPs with an explicit linear skip (U C\bullet^\top). To ensure the skip path remains the primary carrier of shared semantics (and thus interpretability), we constrain \psi via (i) low capacity (1–2 layers), (ii) spectral normalization to bound Lipschitz constants, and (iii) a Jacobian penalty \mathcal{L}{\text{jac}}=\big\|\partial\psi_v/\partial[U,U_v]\big\|_F^2+\big\|\partial\psi_t/\partial[U,U_t]\big\|_F^2, in the spirit of contractive regularization. Spectral normalization dampens spuriously large gains in residual channels, while the Jacobian term discourages highly non-contractive local mappings that would otherwise “steal” variance from the linear code (Kessy et al., 2017, LedoitWolf, n.d.)
+Kessy, A., Lewin, A., & Strimmer, K. (2017). Optimal whitening and decorrelation. The American Statistician, 72(4), 309–314. https://doi.org/10.1080/00031305.2016.1277159
+LedoitWolf. (n.d.). Scikit-learn. https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html?utm_source=chatgpt.com
+
+Sparsity on U (\lambda\|U\|1) promotes axis identifiability; small \nu in \mathcal{L}{\text{res\_reg}}=\|U_v\|_F^2+\|U_t\|F^2 ensures that only genuinely private, modality-unique variance is routed through U_v,U_t. To keep the nonlinear residual orthogonal to the current concept span (in the whitened geometry), we penalize \mathcal{L}{\perp\!\text{-res}}=\|C_v^\top r_v\|_F^2+\|C_t^\top r_t\|_F^2, an explicit “shared/private” disentanglement device akin to orthogonality constraints used in domain-separation networks. Together with whitening, this disentangles shared and private factors while retaining a linear, auditable concept pathway (Schönemann, 1966, Kessy et al., 2017).  
+Schönemann, P. H. (1966). A generalized solution of the orthogonal procrustes problem. Psychometrika, 31(1), 1–10. https://doi.org/10.1007/bf02289451
+Finally, \mathcal{L}{\text{align}} enforces CCA-consistent cross-modal alignment and column orthogonality, and \mathcal{L}{\text{tie}} is a Procrustes-style tying term that resolves rotational ambiguity between C_v and C_t (see §5.2.3). This refined formulation extends prior joint sparse-coding and multi-view approaches by explicitly stabilizing whitening, enforcing shared/private disentanglement, and preserving a linear concept bottleneck under controlled nonlinearity—thereby yielding an interpretable and debiased concept basis for unlabeled multimodal corpora (Kessy et al., 2017) .  
+
+
+5.2.3. CCA-Consistent Alignment, Residual Modeling, and Dimensionality-Aware Tying
+
+To ensure the learned concepts are both sparse and shared, we embed CCA-consistent constraints directly into the objective in the whitened spaces:
+\mathcal{L}{\text{align}}=-\gamma\,\mathrm{tr}(C_v^\top\,\Sigma{vt}^{w}\,C_t)\;+\;\frac{\mu}{2}\big(\|C_v^\top C_v-I\|_F^2+\|C_t^\top C_t-I\|F^2\big),
+where \Sigma{vt}^{w} is the whitened cross-covariance. Whitening neutralizes variance bias, and the correlation trace term acts as a differentiable surrogate for maximizing canonical correlations; the soft orthogonality penalties regularize the Stiefel-manifold constraints during stochastic optimization. This yields debiased, well-conditioned alignment of the shared subspace Kessy et al., 2017.  
+
+Residual activations U_v,U_t explicitly model view-private variance, preventing contamination of U by modality-specific structure; their presence, together with the residual-orthogonality term \mathcal{L}_{\perp\!\text{-res}}, provides a principled shared/private split similar in spirit to orthogonality-based decompositions in domain separation, but tailored to whitened multi-view coding with an interpretable linear path (Schönemann, 1966).  
+
+To resolve rotational and sign ambiguities between the visual and textual concept axes we include a Procrustes-style tying penalty
+\mathcal{L}_{\text{tie}}=\|C_v - C_t Q\|_F^2,\qquad Q\in\mathbb{R}^{k\times k},\; Q^\top Q=I,
+updated via closed-form orthogonal Procrustes. When d_v\neq d_t, we adopt a dimensionality-aware tying scheme: learn linear projections P_v\in\mathbb{R}^{d_v\times k} and P_t\in\mathbb{R}^{d_t\times k} (or use the top-k canonical directions) and penalize \|P_v^\top C_v - P_t^\top C_t Q\|_F^2; alternatively, employ rectangular/oblique Procrustes variants that accommodate unequal dimensions. This retains the semantic one-to-one correspondence of concept indices across modalities without imposing an artificial equality of ambient dimensions (Schönemann, 1966).  
+
+Taken together, the CCA-consistent alignment, explicit residual modeling, and dimensionality-aware tying address three chronic issues in multimodal factorization—variance bias, shared/private leakage, and cross-modal axis ambiguity—while preserving an interpretable, linearly traversable concept bottleneck suitable for downstream gating and generation.
+Notes on whitening and stability. Throughout Stage 1 we compute whiteners with shrinkage covariance estimators for numerical conditioning; this, coupled with randomized eigensolvers when needed, yields reliable \Sigma^{-1/2} estimates and stable \Sigma_{vt}^{w}. These choices are standard and well-supported in high-dimensional regimes Kessy et al., 2017.  
+
+Schönemann, P. H. (1966). A generalized solution of the orthogonal procrustes problem. Psychometrika, 31(1), 1–10. https://doi.org/10.1007/bf02289451
+
+
+##### **5.2.4. Optimization via Stochastic Block Coordinate Descent (S-BCD) on the Manifold**
+
+The overall objective $\mathcal{L}_{\text{stage1}}$ is non-convex and involves manifold constraints (orthonormality of $C_v, C_t$). We optimize it using **Stochastic Block Coordinate Descent (S-BCD)**, which alternates between updating blocks of variables while holding others fixed. This strategy is well-suited to the problem structure and has been shown to converge under the KL framework (see Section 6.1). The optimization alternates between two main subproblems, solved on mini-batches.
+
+###### **5.2.4.1. The U-Subproblem: Stochastic Proximal Optimization of Activations**
+
+With the dictionaries ($C_v, C_t$) and decoders ($\psi_v, \psi_t$) fixed, the objective for the activation block ($U, U_v, U_t$) on a mini-batch is:
+
+$$\min_{U, U_v, U_t} \mathcal{L}_{\text{recon}}(U, U_v, U_t) + \lambda_u \|U\|_1 + \lambda_r (\|U_v\|_F^2 + \|U_t\|_F^2)$$
+
+This is a LASSO-type problem for $U$ and a Ridge regression problem for $U_v, U_t$. We solve this efficiently using a proximal gradient method like **FISTA (Fast Iterative Shrinkage-Thresholding Algorithm)** (Beck & Teboulle, 2009). Each iteration involves a gradient step on the smooth $\mathcal{L}_{\text{recon}}$ and $\ell_2$ terms, followed by a proximal step for the non-smooth $\ell_1$ term, which corresponds to applying the soft-thresholding operator:
+
+$$U_{k+1} = \text{prox}_{\lambda_u/L_U, \|\cdot\|_1} \left( Y_k - \frac{1}{L_U} \nabla_U \mathcal{L}_{\text{smooth}}(Y_k) \right) = S_{\lambda_u/L_U} \left( Y_k - \frac{1}{L_U} \nabla_U \mathcal{L}_{\text{smooth}}(Y_k) \right)$$
+
+where $Y_k$ is the Nesterov-accelerated iterate, $L_U$ is the Lipschitz constant of the gradient (estimated adaptively), and $S_{\tau}(x) = \text{sign}(x) \max(|x|-\tau, 0)$ is the soft-thresholding operator. Non-negativity constraints on activations can be enforced by projecting the result onto $\mathbb{R}^+$.
+
+###### **5.2.4.2. The C-Subproblem: Stochastic Gradient Updates on the Stiefel Manifold**
+
+With the activations fixed, we update the parameter block ($C_v, C_t, \theta_\psi$). We use a stochastic gradient-based optimizer like AdamW. However, the updates to the dictionaries $C_v$ and $C_t$ must respect their orthonormality constraints. This means the optimization must occur on the **Stiefel manifold**, the space of orthonormal matrices. We achieve this using a practical and effective **projection-based approach**:
+
+1. **Compute Stochastic Gradient:** Compute the gradient $\nabla_C \mathcal{L}_{\text{stage1}}$ with respect to the dictionaries on the current mini-batch.
+2. **Take an Unconstrained Step:** Update the dictionaries using the optimizer as usual: $C' = C - \eta \cdot \text{AdamW}(\nabla_C)$.
+3. **Project back to the Manifold:** Periodically (e.g., every 50 steps), project the updated dictionaries back onto the Stiefel manifold. A robust and simple way to do this is via the **QR decomposition**. For an updated dictionary $C'$, we compute its QR decomposition $C' = QR$ and set the new dictionary to be the orthogonal factor $Q$. We treat QR as a retraction to the Stiefel manifold.
+
+This combination of stochastic updates with periodic projections is computationally efficient and has been shown to work well in practice for large-scale manifold optimization problems. The orthogonal Procrustes matrix $Q$ is updated in closed form using the SVD of $C_t^\top C_v$ at the end of each epoch.
+
+##### **5.2.5. De-whitening for Interpretation in the Original Feature Space**
+
+After the S-BCD optimization converges, the learned dictionaries $C_v$ and $C_t$ reside in the whitened space. To make them interpretable and usable with the original, un-whitened features, we must map them back to the original feature space. This is done by applying the inverse of the whitening transform. Since whitening is a linear transformation, we simply have:
+
+$$C_v^{(\text{orig})} = W_v^{-T} C_v = \Sigma_{vv}^{1/2} C_v, \quad C_t^{(\text{orig})} = W_t^{-T} C_t = \Sigma_{tt}^{1/2} C_t$$
+
+These de-whitened dictionaries, $C_v^{(\text{orig})}$ and $C_t^{(\text{orig})}$, are the final output of Stage 1. They represent a basis of shared, cross-modally aligned, interpretable concepts in the native embedding space of the frozen encoders and are ready to be used by the subsequent gating and generative stages. Numerical stability is ensured by using the same stabilized eigenspectrum for $\Sigma^{1/2}$ as for $\Sigma^{-1/2}$ in whitening.
+
+#### **5.3. Stage 2: Input-Dependent Globally Sparse Concept Selection (Gating)**
+
+Having discovered a robust, cross-modally aligned basis of concepts in Stage 1, the objective of Stage 2 is to learn a sophisticated gating mechanism that, for any given input pair $(x_v, x_t)$, selects a sparse and semantically relevant subset of these concepts. This is not merely about achieving sparsity for individual samples; the ultimate goal is to enforce **global sparsity**, ensuring that the total vocabulary of concepts used across the entire dataset remains compact, interpretable, and non-redundant. A globally sparse concept set is fundamental to the interpretability and auditability of the entire framework.
+
+Our approach significantly advances the state of the art in unsupervised concept gating, as pioneered by Schrodi et al. (2024), by adapting and extending it to the complexities of the multimodal, generative setting. The key innovations of our gating module are threefold: (1) a per-concept affine calibration layer to normalize and stabilize multimodal similarity scores; (2) an adaptive, learnable modality mixing mechanism that allows the model to weigh visual versus textual evidence on a per-concept basis; and (3) a robust, hybrid regularization strategy that combines the smooth control of elastic-net regularization with a differentiable Gumbel-TopK cap during training to guarantee dataset-wide sparsity.
+
+##### **5.3.1. Calibrated Multimodal Similarity Metrics for Stable Gating**
+
+The gating decision for each concept begins with measuring its relevance to the input. We compute the cosine similarity between the normalized input features ($h_v, h_t$) and the de-whitened, normalized concept vectors from Stage 1 ($C_v^{(\text{orig})}, C_t^{(\text{orig})}$). Let $s_{vj} = \langle h_v, c_j^v \rangle$ and $s_{tj} = \langle h_t, c_j^t \rangle$ be these raw similarity scores.
+
+A critical challenge arises here: the statistical distributions of these raw scores can vary dramatically from one concept to another. A common, high-frequency concept like "person" might consistently yield high similarity scores, while a rare, specific concept like "bronchiectasis" might always produce low scores. Applying a single, uniform thresholding strategy to these heterogeneous distributions would be ineffective and unstable.
+
+To resolve this, we introduce a **per-concept affine calibration** layer, analogous in principle to Batch Normalization but applied to concept similarities. This layer standardizes the score distribution for each concept before the gating decision is made. For each concept $j$, the calibrated scores are computed as:
+
+$$\tilde{s}_{vj} = \gamma_j \left( \frac{s_{vj} - \mu_j}{\sqrt{\sigma_j^2 + \epsilon}} \right) + b_j \quad \text{and} \quad \tilde{s}_{tj} = \gamma_j \left( \frac{s_{tj} - \mu_j}{\sqrt{\sigma_j^2 + \epsilon}} \right) + b_j$$
+
+Here, $\mu_j$ and $\sigma_j^2$ are the running mean and variance of the combined similarity scores ($s_{vj}$ and $s_{tj}$) for concept $j$, tracked across training batches using an Exponential Moving Average (EMA). The parameters $\gamma_j$ and $b_j$ are learnable scale and shift parameters for each concept, allowing the model to learn the optimal dynamic range for each concept's gating signal. This calibration step is crucial for stability; it ensures that the learnable thresholds in the subsequent step operate on a consistent, well-behaved scale across all concepts, making the gating process more robust and the learning dynamics more stable.
+
+##### **5.3.2. Adaptive Modality Mixing and Learnable Thresholding**
+
+Not all concepts are equally represented in both modalities. Some concepts, like "red" or "striped," are primarily visual, while others, like "economic forecast" or "a feeling of nostalgia," are primarily textual. A fixed fusion rule, such as a simple average, would fail to capture this semantic asymmetry.
+
+We therefore introduce **adaptive, per-concept modality mixing**. For each concept $j$, we learn a mixing weight $\alpha_j \in [0, 1]$ that determines the reliance on visual versus textual evidence. This weight is parameterized via a learnable vector through a sigmoid function. The final, fused similarity score for concept $j$ is a convex combination of the calibrated modality-specific scores:
+
+$$s_j = \alpha_j \cdot \tilde{s}_{vj} + (1 - \alpha_j) \cdot \tilde{s}_{tj}$$
+
+This allows the model to learn, for instance, that for concept #5 (e.g., "sky"), it should set $\alpha_5 \approx 1$ (relying on vision), whereas for concept #27 (e.g., "hypothesis"), it should set $\alpha_{27} \approx 0$ (relying on text).
+
+This fused score $s_j$ is then fed into the core gating function, which consists of a **learnable, per-concept threshold** $o_j$. The final, continuous activation value for concept $j$, denoted by $\pi_j$, is computed using a Rectified Linear Unit (ReLU):
+
+$$\pi_j = \text{ReLU}(s_j - o_j)$$
+
+The ReLU function is the key to inducing per-sample sparsity. If the fused evidence $s_j$ for a concept does not exceed its learned threshold $o_j$, its activation $\pi_j$ is set to exactly zero. This ensures that for any given input, only a sparse subset of concepts—those whose evidence surpasses their individual thresholds—are activated and passed to the downstream generative models. During training, we use Gumbel-TopK straight-through estimator for the Top-K mask to ensure differentiability.
+
+5.3.3. Enforcing Global Sparsity: Hybrid Regularization with Differentiable Top-K
+Per-sample sparsity from the ReLU gate is insufficient to prevent explosion of the global concept vocabulary across the dataset. We therefore regularize the gate outputs \pi directly with an elastic-net penalty
+\mathcal{L}{\text{gate}}\;=\;\lambda{\text{gate}}\Big(\rho\|\pi\|_1+(1-\rho)\|\pi\|_2^2\Big),
+combining true sparsification (\ell_1) with stabilization and correlation-aware grouping (\ell_2). This choice, foundational in high-dimensional selection, has been shown to yield compact, robust supports in related concept-gating settings (Kool et al., 2019).  
+
+In practice, early training can exhibit volatile activation counts as thresholds o_j and calibrations adapt. We therefore temporarily cap the number of active concepts with a differentiable Top-K mask applied to the fused scores s_j before thresholding. We implement the cap with the Gumbel–Top-K trick and a straight-through estimator, annealing the Gumbel temperature \tau from a high value (softer masks encouraging exploration) to a low value (harder, near-discrete selection) as training proceeds. This schedule significantly damps variance in gradient estimators, yielding a bounded and stable conditioning signal to the generators during Stage 3; at inference, the cap is removed and sparsity is governed entirely by the learned thresholds and the elastic-net term. The Gumbel–Softmax/Concrete literature provides the standard annealing recipe for categorical relaxations, while the Top-K extension supports sampling-without-replacement semantics needed for capped supports.
+Collectively, the hybrid strategy aligns the dataset-level sparsity budget with the per-instance selection dynamics, preventing vocabulary bloat without sacrificing differentiability—an advance over pure \ell_1 schemes that often suffer from unstable early-phase dynamics and brittle threshold calibration.
+
+Kool, W., Herke, V. H., & Welling, M. (2019, March 14). Stochastic beams and where to find them: The Gumbel-Top-k trick for sampling sequences without replacement. arXiv.org. https://arxiv.org/abs/1903.06059
+
+
+##### **5.3.4. Stabilization Dynamics: Concept Dropout and Minimum Activation Constraints**
+
+To further enhance the robustness and generalization of the gating mechanism and the downstream generators, we employ two additional lightweight stabilization techniques during training.
+
+First, we apply **Concept Dropout**. After the gate has produced the sparse activation vector $\pi$, we randomly set a fraction of the *active* (non-zero) concept activations to zero. This is analogous to standard dropout and serves the same purpose: it prevents the generative models from becoming overly reliant on any single concept for generating a particular feature. It encourages a more distributed and robust mapping from the concept space to the output space.
+
+Second, we can optionally apply a **minimum activation constraint**. In the early phases of training, the learnable thresholds $o_j$ might become too aggressive, leading to very few or no active concepts for many samples. This would "starve" the generative models of conditioning information and stall learning. To prevent this, we introduce a soft penalty that discourages the number of active concepts per input, $\|\pi_i\|_0$, from falling below a minimum threshold, $K_{\text{min}}$ (e.g., $K_{\text{min}}=4$). A simple penalty could be $\mathcal{L}_{\text{min}} = \text{ReLU}(K_{\text{min}} - \|\pi_i\|_0)^2$. This ensures a minimum bandwidth of conditioning signal is always available.
+
+The parameters of this entire gating module—the calibration parameters $(\gamma, b)$, the mixing weights $(\alpha)$, and the thresholds $(o)$—are learned jointly with the generative models in Stage 3. The gradients flow back from the final generation losses, as well as from the regularization terms $\mathcal{L}_{\text{gate}}$ and $\mathcal{L}_{\text{min}}$, to update all components of the gate.
+
+#### **5.4. Stage 3: Concept-Bottleneck Generative Modeling**
+
+With a stable concept basis and a sparse gating mechanism in place, Stage 3 focuses on training the generative models. The core principle of this stage is to condition both a latent diffusion model (for images) and an autoregressive language model (for text) exclusively on the sparse concept activation vector $\pi$ produced by the gating module. This creates a single, auditable point of control for the entire multimodal synthesis process. Our design incorporates a unified conditioning interface, robust mechanisms to prevent information leakage around the bottleneck, and a composite training objective that balances fidelity, coherence, and cross-modal consistency.
+
+##### **5.4.1. The Unified Concept-Token Interface for Heterogeneous Generators**
+
+To bridge the gap between the sparse, continuous-valued activation vector $\pi \in \mathbb{R}^k$ and the token-based input required by transformer-based generators, we design a unified concept-token interface. This interface transforms $\pi$ into a sequence of embedding vectors that serve as the conditioning signal.
+
+First, we define a learnable concept embedding matrix, $W_{emb} \in \mathbb{R}^{k \times d_{emb}}$, where each row corresponds to the embedding for one of the $k$ discovered concepts. For a given activation vector $\pi$, a naive approach would be to compute a weighted sum $\pi^\top W_{emb}$. However, this collapses the sparse structure into a single vector. Instead, to provide a richer, sequence-based conditioning signal suitable for cross-attention, we select the **Top-M** most active concepts from $\pi$ (where $M$ is a hyperparameter, e.g., $M=32$, corresponding to the cap $K_{cap}$ used in Stage 2 training). Let $S \subset \{1, \dots, k\}$ be the index set of these Top-M concepts.
+
+The activations in $\pi$ can be heavy-tailed, with rare concepts potentially having very large activation values. Directly using these values to scale the embeddings can lead to attention instabilities. We therefore apply a bounded, non-linear scaling function to the activations before modulating the embeddings. A hyperbolic tangent function is a natural choice:
+
+$$\mathbf{v}_j = \tanh(\kappa \cdot \pi_j) \cdot \mathbf{e}_j, \quad \text{for } j \in S$$
+
+where $\mathbf{e}_j$ is the $j$-th row of $W_{emb}$ and $\kappa$ is a learnable scalar parameter that controls the sensitivity or dynamic range of the scaling. This ensures that the conditioning signal remains within a stable, bounded range while preserving the relative importance of the activated concepts. The final conditioning sequence is formed by the set of vectors $\{\mathbf{v}_j\}_{j \in S}$. To ensure end-to-end differentiability through the discrete Top-M selection process during training, we employ Gumbel-TopK straight-through estimator, which allows gradients to flow back to the gating mechanism while maintaining a hard selection semantic at inference time.
+
+##### **5.4.2. Robust Leakage Mitigation: Orthogonality, Attention Monitoring, and HSIC Regularization**
+
+A critical vulnerability of any bottleneck model is "information leakage," where information from the input bypasses the intended bottleneck, compromising its role as the sole explanatory factor (Mahinpei et al., 2021). To fortify our concept bottleneck, we implement a multi-layered defense strategy that goes significantly beyond the simple orthogonality constraints proposed in prior work.
+
+**Layer 1: Orthogonal Residual Pathway.** Following the insights of Concept-Bottleneck Generative Models (Ismail et al., 2024), we introduce a learnable residual token pool, $W_{res} \in \mathbb{R}^{r \times d_{emb}}$ (e.g., $r=16$), intended to capture residual, non-conceptual information (e.g., style, texture). We enforce a soft orthogonality constraint between the concept embedding space and the residual space to encourage disentanglement:
+
+$$\mathcal{L}_{\text{orth}} = \|W_{emb}^\top W_{res}\|_F^2$$
+
+This penalty discourages the residual tokens from being simple linear combinations of the concept tokens. However, orthogonality is a necessary but insufficient condition for statistical independence and does not prevent non-linear leakage.
+
+**Layer 2: Attention Monitoring.** We instrument the cross-attention layers of our generative models to serve as a diagnostic tool. During training, we monitor the attention maps to quantify the extent to which the model's primary (denoising or text) tokens attend to the residual conditioning tokens versus the concept conditioning tokens. A high aggregate attention score towards the residual pool could indicate that the model is relying on it to "cheat" and reconstruct concept-related information. This monitoring provides a crucial diagnostic for leakage.
+
+**Layer 3: Robust Independence Regularization via HSIC.** Quantifying and minimizing statistical dependence between high-dimensional variables is notoriously difficult. Methods based on estimating Mutual Information (MI) are often unstable and have high variance. We therefore employ a more robust, kernel-based measure of independence: the **Hilbert-Schmidt Independence Criterion (HSIC)** (Gretton et al., 2005). HSIC measures the dependence between two distributions by computing the Hilbert-Schmidt norm of the cross-covariance operator between their Reproducing Kernel Hilbert Spaces (RKHS). It has a simple empirical estimator, is differentiable, and is more robust to high dimensions than MI estimators. We use a Gaussian RBF kernel with median heuristic for bandwidth.
+
+We introduce an HSIC-based regularization term that explicitly penalizes the statistical dependence between the concept activations $\pi$ and the representations derived from the residual pathway, $R$ (e.g., the pooled outputs of the residual tokens).
+
+$$\mathcal{L}_{\text{HSIC}} = \lambda_{\text{HSIC}} \cdot \text{HSIC}(\pi, R)$$
+
+This penalty is applied adaptively. If the attention monitoring indicates significant leakage, this HSIC penalty is activated to directly force the residual pathway to become statistically independent of the concept pathway. We apply a stop-gradient to $\pi$ within this loss calculation to ensure the model achieves independence by modifying the residual representations, not by trivially collapsing the concept activations.
+
+##### **5.4.3. Conditioning Mechanisms for Diffusion and Autoregressive Architectures**
+
+The sequence of concept and residual conditioning tokens is injected into our heterogeneous generative models using standard, architecture-appropriate mechanisms.
+
+* **For the Latent Diffusion Model (LDM):** In standard U-Net-based architectures like Stable Diffusion, the conditioning tokens are fed into the Key and Value inputs of the cross-attention layers present at multiple resolution blocks of the U-Net. For more recent Diffusion Transformer (DiT) architectures, the conditioning tokens are typically prepended to the sequence of flattened latent patch tokens before being processed by the transformer blocks. In both cases, we employ **Classifier-Free Guidance (CFG)** (Ho & Salimans, 2022) at inference time to amplify the influence of the concept-based conditioning, enabling stronger adherence to the selected concepts.
+
+* **For the Autoregressive Language Model (LM):** We use a decoder-only transformer architecture (e.g., GPT-2). To inject the conditioning signal, we interleave cross-attention layers between the standard self-attention and feed-forward blocks at several layers of the transformer. The model learns to attend to the concept tokens to guide the generation of a semantically consistent text caption.
+
+##### **5.4.4. Training Objectives: Balancing Fidelity, Coherence, and Consistency**
+
+The generative stack and the gating mechanism are trained end-to-end in Stage 3. The total training objective is a carefully weighted sum designed to balance multiple desiderata:
+
+$$\mathcal{L}_{\text{gen}} = \mathcal{L}_{\text{diff},v} + \mathcal{L}_{\text{LM},t} + \lambda_{\text{cons}} \mathcal{L}_{\text{cons}} + \lambda_{\text{perc}} \mathcal{L}_{\text{perc}} + \mathcal{L}_{\text{gate}} + \mathcal{L}_{\text{orth}} + \mathcal{L}_{\text{HSIC}}$$
+
+Let's break down the components:
+
+* **Primary Generation Losses:** $\mathcal{L}_{\text{diff},v}$ is the standard noise prediction (MSE) loss for the LDM, and $\mathcal{L}_{\text{LM},t}$ is the standard autoregressive cross-entropy loss for the language model.
+* **Cross-Modal Consistency Loss ($\mathcal{L}_{\text{cons}}$):** To ensure the generated image $\hat{x}_v$ and text $\hat{x}_t$ are semantically aligned with each other, we use a contrastive loss in a shared embedding space, typically from a pretrained CLIP model. We minimize the distance between their embeddings: $\mathcal{L}_{\text{cons}} = \|\text{CLIP}_v(\hat{x}_v) - \text{CLIP}_t(\hat{x}_t)\|_2^2$.
+* **Perceptual Fidelity Loss ($\mathcal{L}_{\text{perc}}$):** CLIP-space consistency does not always guarantee high perceptual quality. To enhance realism and preserve fine-grained details, we augment the objective with the **Learned Perceptual Image Patch Similarity (LPIPS)** loss (Zhang et al., 2018). This loss compares the generated and real images in the feature space of a pretrained deep network (e.g., VGG), which is known to align better with human perception of image similarity: $\mathcal{L}_{\text{perc}} = \text{LPIPS}(\hat{x}_v, x_v)$.
+* **Regularization Losses:** This includes the gating regularization $\mathcal{L}_{\text{gate}}$ from Stage 2, and the leakage mitigation losses $\mathcal{L}_{\text{orth}}$ and (if active) $\mathcal{L}_{\text{HSIC}}$.
+
+The weights $\lambda_{\text{cons}}$ and $\lambda_{\text{perc}}$ are crucial hyperparameters that balance the trade-off between cross-modal semantic coherence and unimodal visual fidelity.
+
+#### **5.5. Stage 4: Unsupervised Concept-Prototype Distillation**
+
+With a fully trained, concept-conditioned generative pipeline, the final stage is to synthesize the compact dataset $S$. We shift the distillation paradigm from supervised class-based prototypes to **unsupervised concept-activation prototypes**, which allows for a far more granular and faithful representation of the true data distribution.
+
+##### **5.5.1. K-Center Clustering for Guaranteed Semantic Coverage**
+
+To select a set of $K$ prototypes that are representative of the entire dataset, we perform clustering in the space of the sparse concept activations $\pi(x)$ derived from the full training set $T$. While K-Means is a common choice, it is suboptimal for our goal. K-Means minimizes the average distance to a cluster center, which causes it to over-sample dense regions of the data manifold and miss rare but important data points.
+
+Instead, we employ **K-Center Clustering** (Gonzalez, 1985). The K-Center algorithm aims to solve the min-max problem: it finds a set of $K$ centers that minimizes the maximum distance from any data point to its nearest center. This distance is known as the **covering radius**. By minimizing this radius, K-Center provides a mathematical guarantee of **maximal semantic coverage**, ensuring that our prototype set includes representatives from both dense regions and sparse, outlier regions of the concept manifold. This is critical for creating a distilled dataset that preserves the diversity of the original. We use the greedy Gonzalez algorithm with its 2-approximation to the optimal covering radius. The resulting $K$ centroids, $\{\mu_c\}_{c=1}^K$, represent the initial set of prototypical concept activation patterns.
+
+##### **5.5.2. Stabilized Gradient-Based Prototype Refinement via PGD**
+
+The centroids produced by K-Center are simply averages of real data activations; they do not necessarily correspond to points on the generator's learned manifold of "realistic" outputs. Generating directly from these raw centroids can lead to low-fidelity or artifact-ridden samples. We must therefore refine each prototype to align it with the generator's manifold.
+
+We formulate this as a constrained optimization problem. For each centroid $\mu_c$, we first sparsify it by retaining only its Top-M active concepts, yielding an initial prototype $\tilde{\mu}_c$. We then refine this prototype by optimizing it to maximize generation quality, subject to a sparsity-preserving constraint. This is solved using **Projected Gradient Descent (PGD)**:
+
+$$\mu_c^{\star} = \arg\min_{\mu} \mathcal{L}_{\text{gen}}(\mu) \quad \text{s.t.} \quad \|\mu\|_1 \le B_c$$
+
+where $\mathcal{L}_{\text{gen}}(\mu)$ is a quality metric derived from the generator (e.g., a loss that encourages high CLIP score and low FID), and $B_c$ is an $\ell_1$ budget set from the original centroid's norm. The gradient $\nabla_{\mu} \mathcal{L}_{\text{gen}}$ is computed through the frozen generator and the differentiable Top-K relaxation. After each gradient step, the updated prototype is projected back onto the $\ell_1$ ball.
+
+A crucial innovation here is **stabilization via metric-driven early stopping**. Unconstrained gradient refinement can "drift" into regions of the latent space that are optimal for the surrogate loss but produce out-of-distribution, low-quality images. To prevent this, we monitor key quality metrics (e.g., FID and CLIPScore of samples generated from the prototype at each PGD step) on a validation set. We terminate the refinement process for a prototype as soon as these metrics stop improving or begin to degrade. This ensures that the final prototypes, $\mu_c^\star$, are not only optimal for the generator but also correspond to high-fidelity, in-distribution points on the data manifold.
+
+##### **5.5.3. Textual Prototype Synthesis: Discriminative Templates and Conditioned Paraphrasing**
+
+For each refined centroid $\mu_c^\star$, we need to generate a corresponding high-quality text prototype. We adapt the method of Zou et al. (2025) to our unsupervised setting.
+
+1. **Identify Discriminative Words:** For each cluster $c$, we gather all the real-data captions belonging to it. We then use TF-IDF scoring to identify a set of keywords that are frequent within cluster $c$ but relatively rare in the dataset as a whole. These words form a "discriminative template."
+2. **Conditioned Paraphrasing:** We then use our trained autoregressive language model (from Stage 3) to "paraphrase" this template into a fluent, coherent caption. Crucially, we provide the **refined concept prototype $\mu_c^\star$** as the conditioning signal to the LM. This ensures that the generated text, $t_c$, is not only based on the keywords but is also semantically grounded in the precise concept combination of the refined visual prototype, closing the multimodal loop.
+
+##### **5.5.4. Synthesis Protocol and Calibrated Quality Verification**
+
+The final step is to synthesize the distilled dataset $S$. For each of the $K$ refined prototype pairs $(\mu_c^\star, t_c)$, we generate a small number of sample pairs (e.g., 3-5). To encourage diversity, we use low-discrepancy sampling for the initial noise vector in the LDM's latent space.
+
+A final, rigorous quality control filter is applied to every synthesized sample. A common pitfall is to use arbitrary, hardcoded thresholds (e.g., `CLIPScore > 0.75`). This is not robust. We employ **data-driven calibrated filtering**.
+
+* **Calibrated CLIPScore Filtering:** We compute the distribution of CLIP scores on the original, real training dataset $T$. We then set the filtering threshold $\tau$ not to a fixed value, but to a specific percentile of this real-data distribution (e.g., the 25th or 50th percentile). A synthetic pair is kept only if its CLIPScore exceeds this calibrated threshold.
+* **Concept Verification:** We also ensure that the concept activation vector extracted from the generated pair $(\hat{x}_v, \hat{x}_t)$ is close (in cosine distance) to the prototype $\mu_c^\star$ that was used to generate it. This verifies that the generator successfully translated the concept-level instructions into the final output.
+
+Only the pairs that pass this rigorous, calibrated verification process are included in the final distilled dataset $S$.
+
+---
+
+### **6. Theoretical Analysis and Guarantees**
+
+A core tenet of the UM-CB-DD++ framework is its foundation in theoretically sound principles. While the overall system is complex, we can provide rigorous analysis and guarantees for its key components. This section addresses the convergence of our optimization algorithm, the identifiability of the learned concepts, a heuristic bound on the achieved global sparsity, and the generalization performance of models trained on the distilled dataset.
+
+#### **6.1. Convergence Analysis of the S-BCD Optimization under the Kurdyka–Łojasiewicz Property**
+
+The optimization of the Stage 1 objective function, $\mathcal{L}_{\text{stage1}}$, presents a significant challenge: it is a high-dimensional, non-convex, and non-smooth problem with manifold constraints. We tackle this using a Stochastic Block Coordinate Descent (S-BCD) scheme. Here, we provide an analysis demonstrating that this algorithm is guaranteed to converge to a stationary point under standard assumptions.
+
+Our analysis hinges on the **Kurdyka–Łojasiewicz (KL) property**, a powerful concept from real algebraic geometry that characterizes the local geometry of non-convex functions. A function is said to satisfy the KL property at a point if it can be locally reparameterized to be sharp, a condition met by a vast class of functions encountered in machine learning, including semi-algebraic functions. Our objective function, $\mathcal{L}_{\text{stage1}}$, is composed of polynomial terms, norms, and ReLU-based decoders, all of which are semi-algebraic. The composition and sums of semi-algebraic functions remain semi-algebraic, thus our objective satisfies the KL property at every point in its domain.
+
+**Theorem 6.1 (Almost-sure convergence of S-BCD to a stationary point):** Let the sequence of iterates $\{Z_t\} = \{(U_t, C_t, \dots)\}$ be generated by the S-BCD algorithm for optimizing $\mathcal{L}_{\text{stage1}}$. Assume that the stochastic gradients are unbiased with bounded variance and that the step sizes satisfy the standard Robbins-Monro conditions ($\sum_t \eta_t = \infty, \sum_t \eta_t^2 < \infty$). Then, under the KL property of $\mathcal{L}_{\text{stage1}}$, the sequence of iterates $\{Z_t\}$ converges almost surely to the set of critical points of $\mathcal{L}_{\text{stage1}}$.
+
+**Proof Outline:** The proof builds upon the established convergence literature for non-convex, non-smooth stochastic optimization (Attouch et al., 2010; Xu & Yin, 2013). The analysis proceeds in three steps. First, we establish a sufficient decrease property for the objective function in expectation, which is a standard result for stochastic stochastic gradient methods with appropriate step sizes. Second, we leverage the KL property, which provides a key inequality relating the value of the function above its limit to the norm of the subgradient. This inequality essentially bounds how "flat" the function can be near non-stationary points. Third, by combining the sufficient decrease property with the KL inequality, one can show that the total change in iterates, $\sum_t \|Z_{t+1} - Z_t\|$, is finite. This implies that the sequence of iterates is a Cauchy sequence and must therefore converge. Our application extends these arguments to the block-coordinate and manifold setting, where the retraction steps for the C-subproblem can be shown to preserve the convergence properties.
+
+This guarantee is significant. It ensures that our optimization procedure for concept discovery is not merely a heuristic but a principled algorithm that will provably converge to a stable solution (a stationary point), providing a robust foundation for the rest of the pipeline.
+
+#### **6.2. On Identifiability: The Roles of Whitening and Sparsity Priors**
+
+In any latent variable model, the question of **identifiability**—whether the underlying latent factors can be uniquely recovered from the data—is of paramount importance. For our framework, this translates to: can we uniquely recover the true shared concepts? The answer requires a careful distinction between *subspace identifiability* and *axis identifiability*.
+
+**Subspace Identification via Whitening and CCA:** The combination of stabilized whitening and the CCA-consistent alignment objective is designed to solve the problem of subspace identifiability. Whitening removes the confounding influence of intra-modality variance, while the CCA objective directs the optimization to find the subspace that captures the maximal shared correlation between the two views. Theoretical results in multi-view learning show that, under standard assumptions (e.g., sufficient samples, linear separability), the subspace spanned by the learned dictionary columns ($C_v, C_t$) will converge to the true shared semantic subspace (Srebro et al., 2010).
+
+**Axis Identification via Sparsity Priors:** However, identifying the correct subspace is not sufficient. Within that subspace, any arbitrary rotation of the basis vectors would be equally valid from a reconstruction or correlation perspective, leading to uninterpretable, "polysemantic" concept axes. The key to resolving this rotational ambiguity and achieving **axis identifiability** is the **sparsity prior**. The $\ell_1$ penalty on the shared activations $U$ in Stage 1 and the globally sparse gating in Stage 2 provide this crucial inductive bias. Seminal work in sparse dictionary learning has shown that if the underlying data generation process is indeed sparse (i.e., data points are combinations of a few true "causes"), then an algorithm that enforces a sparsity penalty can provably recover the true underlying dictionary axes up to permutation and scaling ambiguities (Gribonval & Schnass, 2010; Jenatton et al., 2011).
+
+The Procrustes tying penalty ($\mathcal{L}_{\text{tie}}$) further refines this by resolving the permutation and sign-flip ambiguities between $C_v$ and $C_t$, ensuring that the $j$-th visual concept axis is properly aligned with the $j$-th textual concept axis. Therefore, our claim is that **whitening identifies the what (the shared subspace), while sparsity identifies the how (the individual, monosemantic axes within it)**.
+
+#### **6.3. A KKT-Style Heuristic Bound on Global Sparsity**
+
+We provide a heuristic argument, based on the Karush-Kuhn-Tucker (KKT) optimality conditions, that the global sparsity of the concept representation is controllable via the regularization strength. This is under assumptions of differentiable primary loss and mini-batch averaging; full derivation in Appendix A.
+
+**Proposition 6.3 (Heuristic Global Sparsity Bound):** Consider the optimization of the gating mechanism in Stage 2. Let $\pi^*$ be the optimal gating activations across the dataset. Let $N_{\text{active}} = \sum_{i,j} \mathbf{1}[\pi_{ij}^* > 0]$ be the total number of non-zero concept activations. Let $C = \mathcal{L}_{\text{primary}}(0) - \mathcal{L}_{\text{primary}}(\pi^*)$ be the total reduction in the primary loss functions (e.g., from the generators) achieved by using the concepts. Then, the number of active concepts is bounded:
+
+$$N_{\text{active}} \le \frac{C}{\lambda_{\text{gate}}\rho \cdot \bar{\pi}_{\text{min}}}$$
+
+where $\bar{\pi}_{\text{min}}$ is the average activation value of the non-zero concepts. A simpler bound is $E[N_{\text{active}}] \propto 1/(\lambda_{\text{gate}}\rho)$.
+
+**Heuristic Argument (KKT-style):** At the optimal solution $\pi^*$, the KKT conditions for this non-smooth optimization problem must hold. For any active concept activation $\pi_{ij}^* > 0$, the subgradient of the total loss with respect to $\pi_{ij}$ must be zero. The subgradient of the elastic-net penalty's $\ell_1$ component is $\lambda_{\text{gate}}\rho \cdot \text{sign}(\pi_{ij})$. This implies that at the optimum, the gradient of the primary loss must exactly counteract this penalty:
+
+$$-\nabla_{\pi_{ij}} \mathcal{L}_{\text{primary}}(\pi^*) = \lambda_{\text{gate}}(\rho \cdot \text{sign}(\pi_{ij}^*) + 2(1-\rho)\pi_{ij}^*)$$
+
+For an activation to be non-zero, the marginal benefit in the primary loss ($|\nabla_{\pi_{ij}} \mathcal{L}_{\text{primary}}|$) must be large enough to overcome the fixed cost imposed by the $\ell_1$ term, which is at least $\lambda_{\text{gate}}\rho$. The total reduction in the primary loss, $C$, is the sum of all these marginal benefits. Therefore, the total regularization cost incurred by the $\ell_1$ term, which is $\lambda_{\text{gate}}\rho \cdot \sum |\pi_{ij}^*| = \lambda_{\text{gate}}\rho \cdot N_{\text{active}} \cdot \bar{\pi}_{\text{min}}$, cannot exceed the total benefit $C$. Rearranging this inequality, $ \lambda_{\text{gate}}\rho \cdot N_{\text{active}} \cdot \bar{\pi}_{\text{min}} \le C $, gives the proposition. This heuristically confirms that by increasing the regularization weight $\lambda_{\text{gate}}\rho$, we enforce a stricter budget, compelling the model to select a smaller, more essential set of concepts, thus achieving controllable global sparsity.
+
+#### **6.4. PAC-Bayesian Generalization Bounds for Unsupervised Distillation**
+
+A critical theoretical question for any DD method is: what are the generalization guarantees for a model trained on the small synthetic set $S$ compared to the original large set $T$? We address this using the **PAC-Bayesian framework** (McAllester, 1999; Dziugaite & Roy, 2017), which provides tight, data-dependent bounds on the generalization error.
+
+**Theorem 6.5 (PAC-Bayesian generalization via distillation):** Let $\mathcal{D}$ be the true data distribution and $S$ be the distilled dataset of size $K$. Let a downstream learner be trained on $S$ to produce a posterior distribution $Q$ over its parameters, given a prior $P$. Then for any $\delta \in (0,1)$, with probability at least $1-\delta$, the expected risk of a hypothesis drawn from $Q$ on the true distribution, $R_{\mathcal{D}}(Q)$, is bounded by:
+
+$$R_{\mathcal{D}}(Q) \le \hat{R}_S(Q) + \sqrt{\frac{\text{KL}(Q\|P) + \ln(K/\delta)}{2K}} + \Delta_{\text{distill}}$$
+
+where $\hat{R}_S(Q)$ is the empirical risk on the distilled set $S$, and $\text{KL}(Q\|P)$ is the Kullback-Leibler divergence, which measures the complexity of the learned model.
+
+**Characterizing the Distillation Discrepancy ($\Delta_{\text{distill}}$):** The crucial term is the **distillation discrepancy**, $\Delta_{\text{distill}}$, which captures the mismatch between the distilled set $S$ and the true distribution $\mathcal{D}$. Under (i) Lipschitz task loss in $\pi$ with constant $L_\ell$ and (ii) IPM control by K-center covering radius, our framework provides a principled way to bound this term. Let the downstream task loss $\ell$ be Lipschitz continuous with constant $L_\ell$ with respect to the concept representations $\pi$. The discrepancy can be bounded by an Integral Probability Metric (IPM) between the distribution of real concept activations, $P_\pi$, and the distribution induced by our prototypes, $P_S$:
+
+$$\Delta_{\text{distill}} \le L_\ell \cdot \text{IPM}(P_\pi, P_S)$$
+
+The key insight is that the **K-Center clustering** in Stage 4 explicitly minimizes the covering radius, $R_{\text{cov}}$, which is the maximum distance from any point in the true concept manifold to the nearest prototype. This radius provides a direct bound on the Wasserstein-1 IPM. Therefore, we can concretely bound the discrepancy:
+
+$$\Delta_{\text{distill}} \le L_\ell \cdot R_{\text{cov}}$$
+
+This result is powerful. It establishes a direct, quantitative link between the **semantic coverage** of our distillation process (as measured by the K-Center radius) and the **generalization performance** of a model trained on the resulting dataset. A better covering of the concept manifold leads to a smaller discrepancy term and a tighter generalization bound.
+
+---
+
+### **7. Experimental Design and Evaluation Protocol**
+
+A rigorous and multifaceted experimental protocol is essential to validate the claimed contributions of UM-CB-DD++. Our evaluation is designed to comprehensively assess the framework's performance across three key axes: (1) **Distillation Efficacy:** How efficiently and effectively does it compress datasets? (2) **Interpretability and Controllability:** How transparent and auditable is the resulting system? (3) **Robustness and Fidelity:** How well does it handle complex data and preserve semantic integrity?
+
+#### **7.1. Datasets and Experimental Setup**
+
+Our experiments will be conducted on a carefully selected suite of datasets that span general-purpose vision-language understanding and specialized, high-stakes domains.
+
+##### **7.1.1. General Domain Evaluation: MS-COCO and Flickr30k**
+
+To benchmark against the broader literature, we will use two foundational datasets.
+* **MS-COCO (2014):** A large-scale dataset featuring complex scenes with multiple objects and detailed captions. It is the de facto standard for evaluating vision-language models. We will strictly adhere to the widely used **Karpathy split** (113,287 training images, 5k validation, 5k test) to ensure fair and reproducible comparisons (Karpathy & Fei-Fei, 2015).
+* **Flickr30k:** A dataset of 31,000 images, each paired with five descriptive sentences. It is commonly used for benchmarking cross-modal retrieval tasks. We will again use the standard Karpathy split.
+
+For both datasets, we will use a pretrained and frozen **CLIP ViT-L/14** as our feature extractor, a standard choice in multimodal research (Radford et al., 2021).
+
+##### **7.1.2. Specialized Domain Evaluation: MIMIC-CXR**
+
+To demonstrate the framework's utility in a high-stakes application where interpretability and reliability are paramount, we will use the **MIMIC-CXR v2.1.0 dataset** (Johnson et al., 2019). This dataset contains over 377,000 chest radiographs paired with free-text radiology reports. This domain presents unique challenges, including specialized terminology, subtle visual findings, and significant class imbalance for pathologies. Success on MIMIC-CXR will showcase the framework's ability to discover meaningful, clinically relevant concepts in an unsupervised manner and will serve as the primary platform for our fairness and accountability audits. For this dataset, we will leverage a biomedically-aligned encoder like **Bio-CLIP** (Zhang et al., 2023) and follow a rigorous, standardized preprocessing protocol detailed in Appendix C.
+
+#### **7.2. The Role of Data Augmentation in the Distillation Pipeline**
+
+Data augmentation will be strategically applied at two distinct points in our pipeline. First, during the concept discovery stage (Stage 1), we will apply standard augmentations (e.g., random cropping and color jitter for images; synonym replacement for text) to the input data before feature extraction. This encourages the encoders and the dictionary learning process to learn concepts that are invariant to these nuisance transformations. Second, when training downstream models on the final distilled dataset $S$, we will apply a strong augmentation policy. This is a standard and necessary practice when training on small datasets to prevent the downstream model from simply memorizing the synthetic samples and to ensure it generalizes well.
+
+#### **7.3. A Comprehensive Suite of Evaluation Metrics**
+
+We will evaluate our framework using a holistic set of metrics that capture its multifaceted performance.
+
+##### **7.3.1. Distillation Efficacy and Efficiency**
+
+* **Downstream Task Performance:** We will train standard downstream models (e.g., a ViT for classification, a simple cross-modal attention model for retrieval) on our distilled set $S$ and evaluate their performance on the original test set. We will measure standard metrics like **Top-1 Accuracy** and **AUC** (on MIMIC-CXR using CheXpert labels), **Recall@K** (R@1, R@5, R@10) for retrieval, and **CIDEr/SPICE** for captioning. The goal is to show that models trained on our tiny $S$ approach the performance of models trained on the full $T$.
+* **Efficiency Metrics:** We will report the **Compression Ratio** ($N/K$) and the total reduction in downstream training time and computational resources (measured in FLOPs or GPU-hours).
+
+##### **7.3.2. Generation Fidelity and Multimodal Alignment**
+
+* **Image Fidelity:** We will measure the perceptual quality of the synthesized images using standard metrics like **Fréchet Inception Distance (FID)** and **Inception Score (IS)**.
+* **Text Quality:** We will evaluate the fluency and relevance of generated text prototypes using standard language metrics like **BLEU** and **ROUGE**.
+* **Cross-Modal Alignment:** We will measure the semantic consistency between generated image-text pairs using **CLIPScore**, a robust metric based on CLIP embeddings (Radford et al., 2021).
+* **Semantic Fidelity:** To quantify the reduction in object omission and spurious co-occurrence, we will use an automated pipeline where a pretrained object detector is run on the generated images and the results are compared against the objects mentioned in the generated text.
+
+##### **7.3.3. Metrics for Interpretability, Sparsity, and Stability**
+
+* **Concept Interpretability:** We will provide qualitative evidence by visualizing concept exemplars (the image patches and text snippets that most activate each concept). Quantitatively, we will use GPT-4V for automated concept labeling and measure the **concept purity** and alignment with known attributes.
+* **Sparsity Ratios:** We will report the **per-sample sparsity** (average number of active concepts per input) and, critically, the **global sparsity** (the total number of unique concepts used across the entire dataset), demonstrating the effectiveness of our hybrid regularization.
+* **Stability and Disentanglement:** We will report the final dictionary orthogonality ($\|C^\top C - I\|_F$), the residual orthogonality ($\|W_{emb}^\top W_{res}\|_F$), and the HSIC score to quantify leakage. We will also monitor the condition number of the whitened cross-covariance matrix as a diagnostic for optimization stability.
+
+#### **7.4. Baselines and Rigorous Comparative Analysis**
+
+To contextualize our performance, we will conduct a rigorous comparative analysis against a strong suite of state-of-the-art baselines, grouped by category:
+* **Unimodal Generative DD:** We will compare against recent diffusion-based methods like **Minimax Diffusion (MiDi)** (Gu et al., 2024), which represents the state of the art in image-only distillation.
+* **Matching-Based DD:** We will include classic and strong methods like **Gradient Matching (GM)** (Zhao & Bilen, 2021) and **Trajectory Matching (TM)** (Cazenavette et al., 2022).
+* **Multimodal DD:** Our primary comparison will be against **Vision-Language Prototype DD (VLP-DD)** (Zou et al., 2025), which also uses a generative approach but relies on supervised, category-based prototypes. This comparison will directly highlight the benefits of our unsupervised, concept-activation-based approach.
+* **Interpretable Models:** We will adapt the **UCBM** framework (Schrodi et al., 2024) to our distillation setting to create an interpretable baseline, demonstrating the added value of our cross-modal alignment and residual modeling.
+
+All baselines will be re-implemented or used from official codebases with the same hardware (e.g., A100 GPUs) and hyperparameters tuned via grid search for fair comparison.
+
+#### **7.5. Detailed Ablation Studies to Validate Design Choices**
+
+A comprehensive set of ablation studies will be performed to dissect the framework and empirically justify our key design choices.
+
+1. **On Concept Discovery:** We will ablate the **whitening transformation** (comparing against a non-whitened baseline) and the **view-specific residual channels** (comparing to a model that only learns shared concepts) to demonstrate their importance for discovering pure, unbiased concepts.
+2. **On Gating and Sparsity:** We will compare our **hybrid regularization** (elastic-net + Gumbel-TopK cap) against using elastic-net alone to show the improvement in stability and sparsity. We will also ablate the **per-concept calibration and modality mixing** to show their impact on gating quality.
+3. **On Leakage Mitigation:** We will conduct an ablation study on the leakage mitigation layers, comparing a baseline with only the **orthogonality constraint** against our full model with **attention monitoring and HSIC regularization** to quantify the reduction in information leakage.
+4. **On Distillation Strategy:** We will compare **greedy Gonzalez K-Center clustering** against standard **K-Means** to demonstrate the improvement in semantic coverage and downstream performance on rare concepts. We will also ablate the **stabilized PGD refinement**, showing the improvement in generation fidelity over using the raw cluster centroids.
+
+Ablations will be reported with standard deviations over 3 seeds, and statistical significance tested via t-tests.
+
+#### **7.6. Protocols for Auditing and Accountable AI**
+
+Finally, to showcase the framework as a tool for accountable AI, we will perform a series of targeted audits.
+
+##### **7.6.1. Concept Erasure and Reversibility Testing**
+
+We will perform interventions on the concept bottleneck. For a specific concept (e.g., "cardiomegaly" in MIMIC-CXR), we will manually set its activation $\pi_j$ to zero and generate samples. We will measure the effectiveness of the erasure (e.g., using a pretrained classifier for that pathology). We will also test for **reversibility** (Liu et al., 2024) by measuring how much the generated output changes for non-erased concepts, with high reversibility indicating good disentanglement.
+
+##### **7.6.2. SAE-Based Blindspot and Overlap Analysis**
+
+To independently validate our discovered concepts, we will train a **Sparse Autoencoder (SAE)** on the internal activations of one of the frozen encoders (e.g., CLIP's ViT). We will then measure the **cosine similarity** between our learned concept vectors in $C_v$ and the feature vectors discovered by the SAE. High overlap would provide strong evidence that our method is capturing semantically meaningful directions in the foundation model. We will also use the SAE to audit for **blindspots**—concepts the SAE finds that our model misses (Bohacek et al., 2025).
+
+##### **7.6.3. Fairness Auditing in Clinical Contexts**
+
+On the MIMIC-CXR dataset, we will conduct a fairness audit. We will analyze the **disparity in concept activation rates** across demographic groups (e.g., sex, age, self-reported race) available in the dataset. For instance, we will measure if concepts corresponding to specific pathologies are activated at significantly different rates for different groups, controlling for ground-truth labels. This can surface potential biases in the data or the model that can then be addressed via intervention on the concept bottleneck.
+
+---
+
+### **8. Conclusion and Future Research Trajectories**
+
+The UM-CB-DD++ framework represents a comprehensive and principled approach to one of the most pressing challenges in modern machine learning: the creation of efficient, transparent, and accountable AI systems. By rigorously synthesizing innovations from multi-view learning, sparse representations, concept-based interpretability, and generative modeling, our proposal lays out a clear path toward unsupervised multimodal dataset distillation that does not sacrifice fidelity for interpretability. The framework's core contributions—stabilized whitened concept discovery, globally sparse multimodal gating, robust leakage-mitigated generative conditioning, and coverage-guaranteed prototype distillation—directly address the critical limitations of semantic opacity, cross-modal incoherence, and supervised dependencies that plague existing methods. The accompanying theoretical analysis provides guarantees of convergence, identifiability, and generalization, while the extensive experimental and auditing protocol is designed to rigorously validate these claims and demonstrate the framework's practical utility.
+
+Looking forward, the successful implementation of UM-CB-DD++ will open up several exciting avenues for future research.
+* **Causal Disentanglement and True Counterfactuals:** While our framework provides strong correlational interpretability and intervention capabilities, a natural next step is to integrate principles from causal discovery. By exploring techniques to enforce causal sufficiency and disentanglement in the concept bottleneck (e.g., leveraging instrumental variables or known causal graphs), we could move from simple interventions to true counterfactual reasoning, enabling questions like "How would this radiology report have been different if this nodule were not present?"
+* **Generalized Multi-View Learning:** The current framework is designed for the bimodal case (vision and language). It can be extended to handle an arbitrary number of modalities (e.g., audio, tabular data from electronic health records, genomic data) by replacing the CCA objective with a generalized multi-view correlation framework, such as that proposed by Kettenring (1971).
+* **Integration with Unified Generative Architectures:** The current generative stack uses separate LDM and LM models. A promising direction is to integrate the concept-bottleneck conditioning mechanism with emerging unified, multimodal architectures that handle diverse modalities within a single transformer backbone, potentially leading to even greater coherence and efficiency.
+* **Privacy-Preserving Distillation:** The process of distillation inherently involves creating a synthetic dataset that is decoupled from the original user data, which has positive privacy implications. A formal next step would be to integrate differential privacy (DP) mechanisms, for instance by applying DP-SGD during the training of the generative models, to provide formal, mathematical guarantees on the privacy of the individuals in the original training set.
+
+In conclusion, this research endeavor is not merely an incremental improvement but a foundational step towards a new class of AI systems that are not only powerful and efficient but also transparent, auditable, and ultimately, more trustworthy.
+
+---
+
+---
+
+### **Appendix A: Detailed Mathematical Derivations**
+
+#### **A.1. Gradient of the Reconstruction Loss**
+
+The reconstruction loss is $\mathcal{L}_{\text{recon}} = \|\bar{A}_v - (\psi_v([U, U_v]) + U C_v^\top)\|_F^2 + \|\bar{A}_t - (\psi_t([U, U_t]) + U C_t^\top)\|_F^2$.
+
+Differentiating w.r.t. $U$ (linear part only, assuming $\psi$ differentiable separately):
+
+$\frac{\partial \mathcal{L}_{\text{recon}}}{\partial U} = -2 C_v^\top (\bar{A}_v - U C_v^\top) - 2 C_t^\top (\bar{A}_t - U C_t^\top) + \frac{\partial \psi_v}{\partial U} + \frac{\partial \psi_t}{\partial U}$.
+
+Full derivation involves chain rule for MLP decoders; simplified here for brevity.
+
+#### **A.2. Gradient of the CCA-Consistent Alignment Loss**
+
+$\mathcal{L}_{\text{align}} = -\gamma \cdot \text{tr}(C_v^\top \Sigma_{vt}^w C_t) + \frac{\mu}{2} (\|C_v^\top C_v - I\|_F^2 + \|C_t^\top C_t - I\|_F^2)$.
+
+$\frac{\partial \mathcal{L}_{\text{align}}}{\partial C_v} = -\gamma \Sigma_{vt}^w C_t + \mu C_v (C_v^\top C_v - I)$.
+
+Similarly for $C_t$: $-\gamma (\Sigma_{vt}^w)^\top C_v + \mu C_t (C_t^\top C_t - I)$.
+
+#### **A.3. Gradient of the Procrustes Tying Penalty**
+
+$\mathcal{L}_{\text{tie}} = \delta \|C_v - C_t Q\|_F^2$.
+
+$\frac{\partial \mathcal{L}_{\text{tie}}}{\partial C_v} = 2\delta (C_v - C_t Q)$.
+
+$\frac{\partial \mathcal{L}_{\text{tie}}}{\partial C_t} = -2\delta (C_v - C_t Q) Q^\top$.
+
+Q is updated via SVD: $U S V^T = C_t^\top C_v$, $Q = U V^\top$.
+
+---
+
+### **Appendix B: Expanded Pseudocode and Implementation Templates**
+
+#### **B.1. Algorithm 1: Scalable Whitened Joint Concept Discovery (UM-CB-DD++-CD)**
+
+```python
+import torch
+from torch import nn
+from sklearn.covariance import LedoitWolf
+from scipy.linalg import sqrtm  # for stable sqrt
+import randomized_svd  # assume imported
+
+def stabilized_whitening(A_v, A_t, r=512):
+    mu_v, mu_t = A_v.mean(0), A_t.mean(0)
+    A_v_centered = A_v - mu_v
+    A_t_centered = A_t - mu_t
+    lw = LedoitWolf()
+    Sigma_vv = lw.fit(A_v_centered).covariance_
+    Sigma_tt = lw.fit(A_t_centered).covariance_
+    U_v, S_v, _ = randomized_svd(Sigma_vv, r)
+    U_t, S_t, _ = randomized_svd(Sigma_tt, r)
+    S_v[S_v < 1e-5] = 1e-5  # flooring
+    S_t[S_t < 1e-5] = 1e-5
+    W_v = U_v @ torch.diag(1 / torch.sqrt(S_v)) @ U_v.T
+    W_t = U_t @ torch.diag(1 / torch.sqrt(S_t)) @ U_t.T
+    Sigma_vt = (A_v_centered.T @ A_t_centered) / N
+    Sigma_vt_w = W_v.T @ Sigma_vt @ W_t
+    Sigma_vv_sqrt = U_v @ torch.diag(torch.sqrt(S_v)) @ U_v.T  # for de-whitening
+    Sigma_tt_sqrt = U_t @ torch.diag(torch.sqrt(S_t)) @ U_t.T
+    return W_v, W_t, Sigma_vt_w, Sigma_vv_sqrt, Sigma_tt_sqrt
+
+# S-BCD loop (simplified)
+class Decoder(nn.Module):
+    def __init__(self, in_dim, out_dim):
+        super().__init__()
+        self.mlp = nn.Sequential(nn.Linear(in_dim, out_dim), nn.ReLU())
+
+def s_bcd(A_v_bar, A_t_bar, k, lambda_u, lambda_r, gamma, mu, delta, epochs=100):
+    C_v = torch.randn(d_v, k, requires_grad=True)
+    C_t = torch.randn(d_t, k, requires_grad=True)
+    psi_v = Decoder(k + k_res, d_v)
+    psi_t = Decoder(k + k_res, d_t)
+    optimizer = torch.optim.AdamW([C_v, C_t, *psi_v.parameters(), *psi_t.parameters()])
+    for epoch in range(epochs):
+        # U-subproblem with FISTA
+        # ... (implement proximal gradient)
+        # C-subproblem
+        loss = compute_L_stage1(...)  # as per equation
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        if epoch % 50 == 0:
+            # QR retraction
+            C_v.data, _ = torch.qr(C_v.data)
+            C_t.data, _ = torch.qr(C_t.data)
+        # Procrustes Q
+        U, S, V = torch.svd(C_t.T @ C_v)
+        Q = U @ V.T
+    return C_v, C_t
+```
+
+#### **B.2. Algorithm 2: Input-Dependent Concept Gating (UM-CB-DD++-Gate)**
+
+```python
+class MultimodalGate(nn.Module):
+    def __init__(self, k):
+        super().__init__()
+        self.gamma = nn.Parameter(torch.ones(k))
+        self.b = nn.Parameter(torch.zeros(k))
+        self.alpha = nn.Parameter(torch.sigmoid(torch.randn(k)))
+        self.o = nn.Parameter(torch.zeros(k))
+        self.mu = torch.zeros(k)
+        self.sigma2 = torch.ones(k)
+    
+    def forward(self, h_v, h_t, C_v, C_t, training=True):
+        s_v = (h_v @ C_v.T) / (h_v.norm(2,1) * C_v.norm(2,0))
+        s_t = (h_t @ C_t.T) / (h_t.norm(2,1) * C_t.norm(2,0))
+        # Calibration with EMA update for mu, sigma2
+        s_combined = (s_v + s_t) / 2  # for EMA
+        if training:
+            self.mu = 0.99 * self.mu + 0.01 * s_combined.mean(0)
+            self.sigma2 = 0.99 * self.sigma2 + 0.01 * ((s_combined - self.mu)**2).mean(0)
+        tilde_s_v = self.gamma * (s_v - self.mu) / torch.sqrt(self.sigma2 + 1e-6) + self.b
+        tilde_s_t = self.gamma * (s_t - self.mu) / torch.sqrt(self.sigma2 + 1e-6) + self.b
+        s = self.alpha * tilde_s_v + (1 - self.alpha) * tilde_s_t
+        if training:
+            # Gumbel-TopK for differentiability
+            logits = s  # assume
+            mask = gumbel_topk(logits, K_cap)  # implement gumbel
+            s = s * mask + (1 - mask) * (-float('inf'))
+        pi = torch.relu(s - self.o)
+        return pi
+```
+
+#### **B.3. Algorithm 3: Concept-Conditioned Generation (UM-CB-DD++-Gen)**
+
+```python
+class ConceptTokenProjector(nn.Module):
+    def __init__(self, k, d_emb, r=16):
+        super().__init__()
+        self.W_emb = nn.Parameter(torch.randn(k, d_emb))
+        self.W_res = nn.Parameter(torch.randn(r, d_emb))
+        self.kappa = nn.Parameter(torch.tensor(1.0))
+    
+    def forward(self, pi, M=32):
+        top_values, top_indices = torch.topk(pi, M, dim=-1)
+        v = torch.tanh(self.kappa * top_values.unsqueeze(-1) * self.W_emb[top_indices])
+        return v  # + residual tokens
+
+# Training loop with HSIC (implement HSIC with RBF kernel)
+def hsic(X, Y, sigma=1.0):
+    # RBF kernel with median heuristic for sigma if not provided
+    Kx = torch.exp(-torch.cdist(X, X)**2 / (2*sigma**2))
+    Ky = torch.exp(-torch.cdist(Y, Y)**2 / (2*sigma**2))
+    return (Kx * Ky).mean() - 2 * Kx.mean(0).mean() * Ky.mean(0).mean() + Kx.mean() * Ky.mean()
+```
+
+#### **B.4. Algorithm 4: Unsupervised Prototype Distillation (UM-CB-DD++-DD)**
+
+```python
+from sklearn.cluster import KMeans  # for comparison
+# Implement greedy Gonzalez K-center
+def greedy_k_center(pi_embeddings, K):
+    # Gonzalez algorithm
+    centers = [pi_embeddings[0]]
+    for _ in range(1, K):
+        dists = torch.min(torch.cdist(pi_embeddings, torch.stack(centers)), dim=1)[0]
+        next_center = pi_embeddings[torch.argmax(dists)]
+        centers.append(next_center)
+    return torch.stack(centers)
+
+# PGD refinement
+def pgd_refine(mu, gen_model, B, steps=50):
+    mu = mu.clone().requires_grad_(True)
+    optimizer = torch.optim.Adam([mu], lr=0.01)
+    for step in range(steps):
+        loss = gen_quality_loss(gen_model(mu))  # e.g., -CLIPScore + FID surrogate
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        mu.data = project_l1_ball(mu.data, B)
+        if metric_early_stop(mu):  # monitor CLIP/FID on val
+            break
+    return mu
+```
+
+---
+
+### **Appendix C: MIMIC-CXR Specialized Preprocessing Protocol**
+
+1. Download MIMIC-CXR v2.1.0 from PhysioNet (credentialed access required).
+2. Extract frontal-view radiographs (PA/AP) using metadata.
+3. Resize to 224x224, normalize to [-1,1] for Bio-CLIP input.
+4. Tokenize reports with Bio-CLIP tokenizer, truncate to 512 tokens.
+5. Split: 80% train, 10% val, 10% test, stratified by pathology labels if available.
+6. Apply domain-specific augmentations: random rotation (±10°), brightness/contrast jitter for images; no text aug to preserve medical accuracy.
+
+---
+
+### **Appendix D: Architectural Schematics**
+
+[Description: Diagram showing frozen encoders → whitening → joint sparse coding → gating → token projector → LDM/LM generators → K-center + PGD → distilled S. Use tools like Draw.io for visualization in full paper.]
+
